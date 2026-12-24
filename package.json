@@ -1,0 +1,44 @@
+{
+  "name": "portal-ansor-jombang",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portal Berita, Khazanah, dan Direktori Organisasi PC GP Ansor Kabupaten Jombang (Next.js + Payload CMS v3)",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "next dev -p 3694",
+    "build": "next build",
+    "start": "next start -p 3694",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "payload": "payload",
+    "generate:types": "payload generate:types",
+    "generate:importmap": "payload generate:importmap",
+    "seed": "tsx src/seed/index.ts"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "3.97.0",
+    "@payloadcms/next": "3.97.0",
+    "@payloadcms/richtext-lexical": "3.97.0",
+    "graphql": "^16.10.0",
+    "lucide-react": "^0.511.0",
+    "next": "15.4.11",
+    "payload": "3.97.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "sharp": "^0.34.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.4",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "dotenv": "^16.5.0",
+    "tailwindcss": "^4.1.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  }
+}

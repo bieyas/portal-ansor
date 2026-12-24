@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ansor-forest: #083b24;
+  --color-ansor-primary: #0f5c38;
+  --color-ansor-emerald: #15803d;
+  --color-ansor-soft: #ecfdf5;
+  --color-ansor-gold: #c8962e;
+  --font-sans: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Amiri", "Traditional Arabic", "Scheherazade New", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #0f172a;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.arabic-text {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  text-align: right;
+  line-height: 2.25;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,84 @@
+import type { CollectionConfig } from 'payload'
+import { isSuperAdmin, isSuperAdminField } from '../access/roles'
+
+export const Users: CollectionConfig = {
+  slug: 'users',
+  auth: true,
+  admin: {
+    useAsTitle: 'fullName',
+    defaultColumns: ['fullName', 'email', 'role', 'pac'],
+    group: 'Administrasi',
+  },
+  access: {
+    read: ({ req }) => {
+      if (!req.user) return false
+      if (req.user.role === 'super_admin' || req.user.role === 'editor') return true
+      return {
+        id: {
+          equals: req.user.id,
+        },
+      }
+    },
+    create: isSuperAdmin,
+    update: ({ req }) => {
+      if (!req.user) return false
+      if (req.user.role === 'super_admin') return true
+      return {
+        id: {
+          equals: req.user.id,
+        },
+      }
+    },
+    delete: isSuperAdmin,
+  },
+  fields: [
+    {
+      name: 'fullName',
+      label: 'Nama Lengkap',
+      type: 'text',
+      required: true,
+    },
+    {
+      name: 'role',
+      label: 'Peran (Role)',
+      type: 'select',
+      required: true,
+      defaultValue: 'contributor_pac',
+      saveToJWT: true,
+      access: {
+        create: isSuperAdminField,
+        update: isSuperAdminField,
+      },
+      options: [
+        { label: 'Super Admin (Tim IT PC)', value: 'super_admin' },
+        { label: 'Redaktur / Editor (Media PC)', value: 'editor' },
+        { label: 'Kontributor PAC / Lembaga', value: 'contributor_pac' },
+      ],
+    },
+    {
+      name: 'jabatan',
+      label: 'Jabatan di Organisasi',
+      type: 'text',
+      admin: {
+        placeholder: 'Contoh: Tim Media PAC Diwek / Redaktur PC',
+      },
+    },
+    {
+      name: 'pac',
+      label: 'Asal PAC Kecamatan',
+      type: 'relationship',
+      relationTo: 'pac',
+      admin: {
+        description: 'Wajib diisi untuk akun Kontributor PAC agar berita otomatis tertaut ke kecamatan terkait.',
+      },
+    },
+    {
+      name: 'nomorKta',
+      label: 'Nomor KTA SIApps (Opsional)',
+      type: 'text',
+      admin: {
+        description: 'Persiapan integrasi verifikasi akun SIApps di masa mendatang.',
+      },
+    },
+  ],
+}

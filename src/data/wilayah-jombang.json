@@ -1,0 +1,2006 @@
+[
+  {
+    "code": "35.17.01",
+    "name": "Perak",
+    "postalCode": "61461",
+    "totalVillages": 13,
+    "villages": [
+      {
+        "code": "35.17.01.2001",
+        "name": "Cangkringrandu",
+        "type": "DESA",
+        "postalCode": "61461"
+      },
+      {
+        "code": "35.17.01.2002",
+        "name": "Gadingmangu",
+        "type": "DESA",
+        "postalCode": "61461"
+      },
+      {
+        "code": "35.17.01.2003",
+        "name": "Glagahan",
+        "type": "DESA",
+        "postalCode": "61461"
+      },
+      {
+        "code": "35.17.01.2004",
+        "name": "Jantiganggong",
+        "type": "DESA",
+        "postalCode": "61461"
+      },
+      {
+        "code": "35.17.01.2005",
+        "name": "Kalangsemanding",
+        "type": "DESA",
+        "postalCode": "61461"
+      },
+      {
+        "code": "35.17.01.2006",
+        "name": "Kepuhkajang",
+        "type": "DESA",
+        "postalCode": "61461"
+      },
+      {
+        "code": "35.17.01.2007",
+        "name": "Pagerwojo",
+        "type": "DESA",
+        "postalCode": "61461"
+      },
+      {
+        "code": "35.17.01.2008",
+        "name": "Perak",
+        "type": "DESA",
+        "postalCode": "61461"
+      },
+      {
+        "code": "35.17.01.2009",
+        "name": "Plosogenuk",
+        "type": "DESA",
+        "postalCode": "61461"
+      },
+      {
+        "code": "35.17.01.2010",
+        "name": "Sembung",
+        "type": "DESA",
+        "postalCode": "61461"
+      },
+      {
+        "code": "35.17.01.2011",
+        "name": "Sukorejo",
+        "type": "DESA",
+        "postalCode": "61461"
+      },
+      {
+        "code": "35.17.01.2012",
+        "name": "Sumberagung",
+        "type": "DESA",
+        "postalCode": "61461"
+      },
+      {
+        "code": "35.17.01.2013",
+        "name": "Temuwulan",
+        "type": "DESA",
+        "postalCode": "61461"
+      }
+    ]
+  },
+  {
+    "code": "35.17.02",
+    "name": "Gudo",
+    "postalCode": "61463",
+    "totalVillages": 18,
+    "villages": [
+      {
+        "code": "35.17.02.2001",
+        "name": "Blimbing",
+        "type": "DESA",
+        "postalCode": "61463"
+      },
+      {
+        "code": "35.17.02.2002",
+        "name": "Bugasurkedaleman",
+        "type": "DESA",
+        "postalCode": "61463"
+      },
+      {
+        "code": "35.17.02.2003",
+        "name": "Gempol Legundi",
+        "type": "DESA",
+        "postalCode": "61463"
+      },
+      {
+        "code": "35.17.02.2004",
+        "name": "Godong",
+        "type": "DESA",
+        "postalCode": "61463"
+      },
+      {
+        "code": "35.17.02.2005",
+        "name": "Gudo",
+        "type": "DESA",
+        "postalCode": "61463"
+      },
+      {
+        "code": "35.17.02.2006",
+        "name": "Japanan",
+        "type": "DESA",
+        "postalCode": "61463"
+      },
+      {
+        "code": "35.17.02.2007",
+        "name": "Kedungturi",
+        "type": "DESA",
+        "postalCode": "61463"
+      },
+      {
+        "code": "35.17.02.2008",
+        "name": "Krembangan",
+        "type": "DESA",
+        "postalCode": "61463"
+      },
+      {
+        "code": "35.17.02.2009",
+        "name": "Mejoloyosari",
+        "type": "DESA",
+        "postalCode": "61463"
+      },
+      {
+        "code": "35.17.02.2010",
+        "name": "Mentaos",
+        "type": "DESA",
+        "postalCode": "61463"
+      },
+      {
+        "code": "35.17.02.2011",
+        "name": "Pesanggrahan",
+        "type": "DESA",
+        "postalCode": "61463"
+      },
+      {
+        "code": "35.17.02.2012",
+        "name": "Plumbon Gambang",
+        "type": "DESA",
+        "postalCode": "61463"
+      },
+      {
+        "code": "35.17.02.2013",
+        "name": "Pucangro",
+        "type": "DESA",
+        "postalCode": "61463"
+      },
+      {
+        "code": "35.17.02.2014",
+        "name": "Sepanyul",
+        "type": "DESA",
+        "postalCode": "61463"
+      },
+      {
+        "code": "35.17.02.2015",
+        "name": "Sukoiber",
+        "type": "DESA",
+        "postalCode": "61463"
+      },
+      {
+        "code": "35.17.02.2016",
+        "name": "Sukopinggir",
+        "type": "DESA",
+        "postalCode": "61463"
+      },
+      {
+        "code": "35.17.02.2017",
+        "name": "Tanggungan",
+        "type": "DESA",
+        "postalCode": "61463"
+      },
+      {
+        "code": "35.17.02.2018",
+        "name": "Wangkalkepuh",
+        "type": "DESA",
+        "postalCode": "61463"
+      }
+    ]
+  },
+  {
+    "code": "35.17.03",
+    "name": "Ngoro",
+    "postalCode": "61473",
+    "totalVillages": 13,
+    "villages": [
+      {
+        "code": "35.17.03.2001",
+        "name": "Badang",
+        "type": "DESA",
+        "postalCode": "61473"
+      },
+      {
+        "code": "35.17.03.2002",
+        "name": "Banyuarang",
+        "type": "DESA",
+        "postalCode": "61473"
+      },
+      {
+        "code": "35.17.03.2003",
+        "name": "Gajah",
+        "type": "DESA",
+        "postalCode": "61473"
+      },
+      {
+        "code": "35.17.03.2004",
+        "name": "Genukwatu",
+        "type": "DESA",
+        "postalCode": "61473"
+      },
+      {
+        "code": "35.17.03.2005",
+        "name": "Jombok",
+        "type": "DESA",
+        "postalCode": "61473"
+      },
+      {
+        "code": "35.17.03.2006",
+        "name": "Kauman",
+        "type": "DESA",
+        "postalCode": "61473"
+      },
+      {
+        "code": "35.17.03.2007",
+        "name": "Kertorejo",
+        "type": "DESA",
+        "postalCode": "61473"
+      },
+      {
+        "code": "35.17.03.2008",
+        "name": "Kesamben",
+        "type": "DESA",
+        "postalCode": "61473"
+      },
+      {
+        "code": "35.17.03.2009",
+        "name": "Ngoro",
+        "type": "DESA",
+        "postalCode": "61473"
+      },
+      {
+        "code": "35.17.03.2010",
+        "name": "Pulorejo",
+        "type": "DESA",
+        "postalCode": "61473"
+      },
+      {
+        "code": "35.17.03.2011",
+        "name": "Rejoagung",
+        "type": "DESA",
+        "postalCode": "61473"
+      },
+      {
+        "code": "35.17.03.2012",
+        "name": "Sidowarek",
+        "type": "DESA",
+        "postalCode": "61473"
+      },
+      {
+        "code": "35.17.03.2013",
+        "name": "Sugihwaras",
+        "type": "DESA",
+        "postalCode": "61473"
+      }
+    ]
+  },
+  {
+    "code": "35.17.04",
+    "name": "Bareng",
+    "postalCode": "61474",
+    "totalVillages": 13,
+    "villages": [
+      {
+        "code": "35.17.04.2001",
+        "name": "Banjaragung",
+        "type": "DESA",
+        "postalCode": "61474"
+      },
+      {
+        "code": "35.17.04.2002",
+        "name": "Bareng",
+        "type": "DESA",
+        "postalCode": "61474"
+      },
+      {
+        "code": "35.17.04.2003",
+        "name": "Jenisgelaran",
+        "type": "DESA",
+        "postalCode": "61474"
+      },
+      {
+        "code": "35.17.04.2004",
+        "name": "Karangan",
+        "type": "DESA",
+        "postalCode": "61474"
+      },
+      {
+        "code": "35.17.04.2005",
+        "name": "Kebondalem",
+        "type": "DESA",
+        "postalCode": "61474"
+      },
+      {
+        "code": "35.17.04.2006",
+        "name": "Mojotengah",
+        "type": "DESA",
+        "postalCode": "61474"
+      },
+      {
+        "code": "35.17.04.2007",
+        "name": "Mundusewu",
+        "type": "DESA",
+        "postalCode": "61474"
+      },
+      {
+        "code": "35.17.04.2008",
+        "name": "Ngampungan",
+        "type": "DESA",
+        "postalCode": "61474"
+      },
+      {
+        "code": "35.17.04.2009",
+        "name": "Nglebak",
+        "type": "DESA",
+        "postalCode": "61474"
+      },
+      {
+        "code": "35.17.04.2010",
+        "name": "Ngrimbi",
+        "type": "DESA",
+        "postalCode": "61474"
+      },
+      {
+        "code": "35.17.04.2011",
+        "name": "Pakel",
+        "type": "DESA",
+        "postalCode": "61474"
+      },
+      {
+        "code": "35.17.04.2012",
+        "name": "Pulosari",
+        "type": "DESA",
+        "postalCode": "61474"
+      },
+      {
+        "code": "35.17.04.2013",
+        "name": "Tebel",
+        "type": "DESA",
+        "postalCode": "61474"
+      }
+    ]
+  },
+  {
+    "code": "35.17.05",
+    "name": "Wonosalam",
+    "postalCode": "61476",
+    "totalVillages": 9,
+    "villages": [
+      {
+        "code": "35.17.05.2001",
+        "name": "Carangwulung",
+        "type": "DESA",
+        "postalCode": "61476"
+      },
+      {
+        "code": "35.17.05.2002",
+        "name": "Galengdowo",
+        "type": "DESA",
+        "postalCode": "61476"
+      },
+      {
+        "code": "35.17.05.2003",
+        "name": "Jarak",
+        "type": "DESA",
+        "postalCode": "61476"
+      },
+      {
+        "code": "35.17.05.2004",
+        "name": "Panglungan",
+        "type": "DESA",
+        "postalCode": "61476"
+      },
+      {
+        "code": "35.17.05.2005",
+        "name": "Sambirejo",
+        "type": "DESA",
+        "postalCode": "61476"
+      },
+      {
+        "code": "35.17.05.2006",
+        "name": "Sumberejo",
+        "type": "DESA",
+        "postalCode": "61476"
+      },
+      {
+        "code": "35.17.05.2007",
+        "name": "Wonokerto",
+        "type": "DESA",
+        "postalCode": "61476"
+      },
+      {
+        "code": "35.17.05.2008",
+        "name": "Wonomerto",
+        "type": "DESA",
+        "postalCode": "61476"
+      },
+      {
+        "code": "35.17.05.2009",
+        "name": "Wonosalam",
+        "type": "DESA",
+        "postalCode": "61476"
+      }
+    ]
+  },
+  {
+    "code": "35.17.06",
+    "name": "Mojoagung",
+    "postalCode": "61482",
+    "totalVillages": 18,
+    "villages": [
+      {
+        "code": "35.17.06.2001",
+        "name": "Betek",
+        "type": "DESA",
+        "postalCode": "61482"
+      },
+      {
+        "code": "35.17.06.2002",
+        "name": "Dukuhdimoro",
+        "type": "DESA",
+        "postalCode": "61482"
+      },
+      {
+        "code": "35.17.06.2003",
+        "name": "Dukuhmojo",
+        "type": "DESA",
+        "postalCode": "61482"
+      },
+      {
+        "code": "35.17.06.2004",
+        "name": "Gambiran",
+        "type": "DESA",
+        "postalCode": "61482"
+      },
+      {
+        "code": "35.17.06.2005",
+        "name": "Janti",
+        "type": "DESA",
+        "postalCode": "61482"
+      },
+      {
+        "code": "35.17.06.2006",
+        "name": "Johowinong",
+        "type": "DESA",
+        "postalCode": "61482"
+      },
+      {
+        "code": "35.17.06.2007",
+        "name": "Kademangan",
+        "type": "DESA",
+        "postalCode": "61482"
+      },
+      {
+        "code": "35.17.06.2008",
+        "name": "Karangwinongan",
+        "type": "DESA",
+        "postalCode": "61482"
+      },
+      {
+        "code": "35.17.06.2009",
+        "name": "Karobelah",
+        "type": "DESA",
+        "postalCode": "61482"
+      },
+      {
+        "code": "35.17.06.2010",
+        "name": "Kauman",
+        "type": "DESA",
+        "postalCode": "61482"
+      },
+      {
+        "code": "35.17.06.2011",
+        "name": "Kedunglumpang",
+        "type": "DESA",
+        "postalCode": "61482"
+      },
+      {
+        "code": "35.17.06.2012",
+        "name": "Mancilan",
+        "type": "DESA",
+        "postalCode": "61482"
+      },
+      {
+        "code": "35.17.06.2013",
+        "name": "Miyagan",
+        "type": "DESA",
+        "postalCode": "61482"
+      },
+      {
+        "code": "35.17.06.2014",
+        "name": "Mojotrisno",
+        "type": "DESA",
+        "postalCode": "61482"
+      },
+      {
+        "code": "35.17.06.2015",
+        "name": "Murukan",
+        "type": "DESA",
+        "postalCode": "61482"
+      },
+      {
+        "code": "35.17.06.2016",
+        "name": "Seketi",
+        "type": "DESA",
+        "postalCode": "61482"
+      },
+      {
+        "code": "35.17.06.2017",
+        "name": "Tanggalrejo",
+        "type": "DESA",
+        "postalCode": "61482"
+      },
+      {
+        "code": "35.17.06.2018",
+        "name": "Tejo",
+        "type": "DESA",
+        "postalCode": "61482"
+      }
+    ]
+  },
+  {
+    "code": "35.17.07",
+    "name": "Mojowarno",
+    "postalCode": "61475",
+    "totalVillages": 19,
+    "villages": [
+      {
+        "code": "35.17.07.2001",
+        "name": "Catakgayam",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2002",
+        "name": "Gedangan",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2003",
+        "name": "Gondek",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2004",
+        "name": "Grobogan",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2005",
+        "name": "Japanan",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2006",
+        "name": "Karanglo",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2007",
+        "name": "Kedungpari",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2008",
+        "name": "Latsari",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2009",
+        "name": "Menganto",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2010",
+        "name": "Mojoduwur",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2011",
+        "name": "Mojojejer",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2012",
+        "name": "Mojowangi",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2013",
+        "name": "Mojowarno",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2014",
+        "name": "Penggaron",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2015",
+        "name": "Rejoslamet",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2016",
+        "name": "Selorejo",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2017",
+        "name": "Sidokerto",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2018",
+        "name": "Sukomulyo",
+        "type": "DESA",
+        "postalCode": "61475"
+      },
+      {
+        "code": "35.17.07.2019",
+        "name": "Wringinpitu",
+        "type": "DESA",
+        "postalCode": "61475"
+      }
+    ]
+  },
+  {
+    "code": "35.17.08",
+    "name": "Diwek",
+    "postalCode": "61471",
+    "totalVillages": 20,
+    "villages": [
+      {
+        "code": "35.17.08.2001",
+        "name": "Balongbesuk",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2002",
+        "name": "Bandung",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2003",
+        "name": "Bendet",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2004",
+        "name": "Brambang",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2005",
+        "name": "Bulurejo",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2006",
+        "name": "Ceweng",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2007",
+        "name": "Cukir",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2008",
+        "name": "Diwek",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2009",
+        "name": "Grogol",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2010",
+        "name": "Jatipelem",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2011",
+        "name": "Jatirejo",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2012",
+        "name": "Kayangan",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2013",
+        "name": "Kedawong",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2014",
+        "name": "Keras",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2015",
+        "name": "Kwaron",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2016",
+        "name": "Ngudirejo",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2017",
+        "name": "Pandanwangi",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2018",
+        "name": "Pundong",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2019",
+        "name": "Puton",
+        "type": "DESA",
+        "postalCode": "61471"
+      },
+      {
+        "code": "35.17.08.2020",
+        "name": "Watugaluh",
+        "type": "DESA",
+        "postalCode": "61471"
+      }
+    ]
+  },
+  {
+    "code": "35.17.09",
+    "name": "Jombang",
+    "postalCode": "61411-61419",
+    "totalVillages": 20,
+    "villages": [
+      {
+        "code": "35.17.09.2001",
+        "name": "Banjardowo",
+        "type": "DESA",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.2002",
+        "name": "Candimulyo",
+        "type": "DESA",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.2003",
+        "name": "Dapurkejambon",
+        "type": "DESA",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.2004",
+        "name": "Denanyar",
+        "type": "DESA",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.2005",
+        "name": "Jabon",
+        "type": "DESA",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.1001",
+        "name": "Jelakombo",
+        "type": "KELURAHAN",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.2006",
+        "name": "Jombang",
+        "type": "DESA",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.1002",
+        "name": "Jombatan",
+        "type": "KELURAHAN",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.1003",
+        "name": "Kaliwungu",
+        "type": "KELURAHAN",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.1004",
+        "name": "Kepanjen",
+        "type": "KELURAHAN",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.2007",
+        "name": "Kepatihan",
+        "type": "DESA",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.2008",
+        "name": "Mojongapit",
+        "type": "DESA",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.2009",
+        "name": "Plandi",
+        "type": "DESA",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.2010",
+        "name": "Plosogeneng",
+        "type": "DESA",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.2011",
+        "name": "Pulolor",
+        "type": "DESA",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.2012",
+        "name": "Sambongdukuh",
+        "type": "DESA",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.2013",
+        "name": "Sengon",
+        "type": "DESA",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.2014",
+        "name": "Sumberejo",
+        "type": "DESA",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.2015",
+        "name": "Tambakrejo",
+        "type": "DESA",
+        "postalCode": "61411"
+      },
+      {
+        "code": "35.17.09.2016",
+        "name": "Tunggorono",
+        "type": "DESA",
+        "postalCode": "61411"
+      }
+    ]
+  },
+  {
+    "code": "35.17.10",
+    "name": "Peterongan",
+    "postalCode": "61481",
+    "totalVillages": 14,
+    "villages": [
+      {
+        "code": "35.17.10.2001",
+        "name": "Bongkot",
+        "type": "DESA",
+        "postalCode": "61481"
+      },
+      {
+        "code": "35.17.10.2002",
+        "name": "Dukuhklopo",
+        "type": "DESA",
+        "postalCode": "61481"
+      },
+      {
+        "code": "35.17.10.2003",
+        "name": "Kebontemu",
+        "type": "DESA",
+        "postalCode": "61481"
+      },
+      {
+        "code": "35.17.10.2004",
+        "name": "Keplaksari",
+        "type": "DESA",
+        "postalCode": "61481"
+      },
+      {
+        "code": "35.17.10.2005",
+        "name": "Kepuhkembeng",
+        "type": "DESA",
+        "postalCode": "61481"
+      },
+      {
+        "code": "35.17.10.2006",
+        "name": "Mancar",
+        "type": "DESA",
+        "postalCode": "61481"
+      },
+      {
+        "code": "35.17.10.2007",
+        "name": "Morosunggingan",
+        "type": "DESA",
+        "postalCode": "61481"
+      },
+      {
+        "code": "35.17.10.2008",
+        "name": "Ngrandulor",
+        "type": "DESA",
+        "postalCode": "61481"
+      },
+      {
+        "code": "35.17.10.2009",
+        "name": "Peterongan",
+        "type": "DESA",
+        "postalCode": "61481"
+      },
+      {
+        "code": "35.17.10.2010",
+        "name": "Senden",
+        "type": "DESA",
+        "postalCode": "61481"
+      },
+      {
+        "code": "35.17.10.2011",
+        "name": "Sumberagung",
+        "type": "DESA",
+        "postalCode": "61481"
+      },
+      {
+        "code": "35.17.10.2012",
+        "name": "Tanjunggunung",
+        "type": "DESA",
+        "postalCode": "61481"
+      },
+      {
+        "code": "35.17.10.2013",
+        "name": "Tengaran",
+        "type": "DESA",
+        "postalCode": "61481"
+      },
+      {
+        "code": "35.17.10.2014",
+        "name": "Tugusumberejo",
+        "type": "DESA",
+        "postalCode": "61481"
+      }
+    ]
+  },
+  {
+    "code": "35.17.11",
+    "name": "Sumobito",
+    "postalCode": "61483",
+    "totalVillages": 21,
+    "villages": [
+      {
+        "code": "35.17.11.2001",
+        "name": "Badas",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2002",
+        "name": "Bakalan",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2003",
+        "name": "Brudu",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2004",
+        "name": "Budugsidorejo",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2005",
+        "name": "Curahmalang",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2006",
+        "name": "Gedangan",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2007",
+        "name": "Jogoloyo",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2008",
+        "name": "Kedungpapar",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2009",
+        "name": "Kendalsari",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2010",
+        "name": "Madiopuro",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2011",
+        "name": "Mentoro",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2012",
+        "name": "Mlaras",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2013",
+        "name": "Nglele",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2014",
+        "name": "Palrejo",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2015",
+        "name": "Plemahan",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2016",
+        "name": "Plosokerep",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2017",
+        "name": "Sebani",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2018",
+        "name": "Segodorejo",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2019",
+        "name": "Sumobito",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2020",
+        "name": "Talunkidul",
+        "type": "DESA",
+        "postalCode": "61483"
+      },
+      {
+        "code": "35.17.11.2021",
+        "name": "Trawasan",
+        "type": "DESA",
+        "postalCode": "61483"
+      }
+    ]
+  },
+  {
+    "code": "35.17.12",
+    "name": "Kesamben",
+    "postalCode": "61484",
+    "totalVillages": 14,
+    "villages": [
+      {
+        "code": "35.17.12.2001",
+        "name": "Blimbing",
+        "type": "DESA",
+        "postalCode": "61484"
+      },
+      {
+        "code": "35.17.12.2002",
+        "name": "Carangrejo",
+        "type": "DESA",
+        "postalCode": "61484"
+      },
+      {
+        "code": "35.17.12.2003",
+        "name": "Gumulan",
+        "type": "DESA",
+        "postalCode": "61484"
+      },
+      {
+        "code": "35.17.12.2004",
+        "name": "Jatiduwur",
+        "type": "DESA",
+        "postalCode": "61484"
+      },
+      {
+        "code": "35.17.12.2005",
+        "name": "Jombatan",
+        "type": "DESA",
+        "postalCode": "61484"
+      },
+      {
+        "code": "35.17.12.2006",
+        "name": "Jombok",
+        "type": "DESA",
+        "postalCode": "61484"
+      },
+      {
+        "code": "35.17.12.2007",
+        "name": "Kedungbetik",
+        "type": "DESA",
+        "postalCode": "61484"
+      },
+      {
+        "code": "35.17.12.2008",
+        "name": "Kedungmlati",
+        "type": "DESA",
+        "postalCode": "61484"
+      },
+      {
+        "code": "35.17.12.2009",
+        "name": "Kesamben",
+        "type": "DESA",
+        "postalCode": "61484"
+      },
+      {
+        "code": "35.17.12.2010",
+        "name": "Podoroto",
+        "type": "DESA",
+        "postalCode": "61484"
+      },
+      {
+        "code": "35.17.12.2011",
+        "name": "Pojokkulon",
+        "type": "DESA",
+        "postalCode": "61484"
+      },
+      {
+        "code": "35.17.12.2012",
+        "name": "Pojokrejo",
+        "type": "DESA",
+        "postalCode": "61484"
+      },
+      {
+        "code": "35.17.12.2013",
+        "name": "Watudakon",
+        "type": "DESA",
+        "postalCode": "61484"
+      },
+      {
+        "code": "35.17.12.2014",
+        "name": "Wuluh",
+        "type": "DESA",
+        "postalCode": "61484"
+      }
+    ]
+  },
+  {
+    "code": "35.17.13",
+    "name": "Tembelang",
+    "postalCode": "61452",
+    "totalVillages": 15,
+    "villages": [
+      {
+        "code": "35.17.13.2001",
+        "name": "Bedahlawak",
+        "type": "DESA",
+        "postalCode": "61452"
+      },
+      {
+        "code": "35.17.13.2002",
+        "name": "Gabusbanaran",
+        "type": "DESA",
+        "postalCode": "61452"
+      },
+      {
+        "code": "35.17.13.2003",
+        "name": "Jatiwates",
+        "type": "DESA",
+        "postalCode": "61452"
+      },
+      {
+        "code": "35.17.13.2004",
+        "name": "Kalikejambon",
+        "type": "DESA",
+        "postalCode": "61452"
+      },
+      {
+        "code": "35.17.13.2005",
+        "name": "Kedunglosari",
+        "type": "DESA",
+        "postalCode": "61452"
+      },
+      {
+        "code": "35.17.13.2006",
+        "name": "Kedungotok",
+        "type": "DESA",
+        "postalCode": "61452"
+      },
+      {
+        "code": "35.17.13.2007",
+        "name": "Kepuhdoko",
+        "type": "DESA",
+        "postalCode": "61452"
+      },
+      {
+        "code": "35.17.13.2008",
+        "name": "Mojokrapak",
+        "type": "DESA",
+        "postalCode": "61452"
+      },
+      {
+        "code": "35.17.13.2009",
+        "name": "Pesantren",
+        "type": "DESA",
+        "postalCode": "61452"
+      },
+      {
+        "code": "35.17.13.2010",
+        "name": "Pulogedang",
+        "type": "DESA",
+        "postalCode": "61452"
+      },
+      {
+        "code": "35.17.13.2011",
+        "name": "Pulorejo",
+        "type": "DESA",
+        "postalCode": "61452"
+      },
+      {
+        "code": "35.17.13.2012",
+        "name": "Rejosopinggir",
+        "type": "DESA",
+        "postalCode": "61452"
+      },
+      {
+        "code": "35.17.13.2013",
+        "name": "Sentul",
+        "type": "DESA",
+        "postalCode": "61452"
+      },
+      {
+        "code": "35.17.13.2014",
+        "name": "Tampingmojo",
+        "type": "DESA",
+        "postalCode": "61452"
+      },
+      {
+        "code": "35.17.13.2015",
+        "name": "Tembelang",
+        "type": "DESA",
+        "postalCode": "61452"
+      }
+    ]
+  },
+  {
+    "code": "35.17.14",
+    "name": "Ploso",
+    "postalCode": "61453",
+    "totalVillages": 13,
+    "villages": [
+      {
+        "code": "35.17.14.2001",
+        "name": "Bawangan",
+        "type": "DESA",
+        "postalCode": "61453"
+      },
+      {
+        "code": "35.17.14.2002",
+        "name": "Daditunggal",
+        "type": "DESA",
+        "postalCode": "61453"
+      },
+      {
+        "code": "35.17.14.2003",
+        "name": "Gedongombo",
+        "type": "DESA",
+        "postalCode": "61453"
+      },
+      {
+        "code": "35.17.14.2004",
+        "name": "Jatibanjar",
+        "type": "DESA",
+        "postalCode": "61453"
+      },
+      {
+        "code": "35.17.14.2005",
+        "name": "Jatigedong",
+        "type": "DESA",
+        "postalCode": "61453"
+      },
+      {
+        "code": "35.17.14.2006",
+        "name": "Kebonagung",
+        "type": "DESA",
+        "postalCode": "61453"
+      },
+      {
+        "code": "35.17.14.2007",
+        "name": "Kedungdowo",
+        "type": "DESA",
+        "postalCode": "61453"
+      },
+      {
+        "code": "35.17.14.2008",
+        "name": "Losari",
+        "type": "DESA",
+        "postalCode": "61453"
+      },
+      {
+        "code": "35.17.14.2009",
+        "name": "Pagertanjung",
+        "type": "DESA",
+        "postalCode": "61453"
+      },
+      {
+        "code": "35.17.14.2010",
+        "name": "Pandanblole",
+        "type": "DESA",
+        "postalCode": "61453"
+      },
+      {
+        "code": "35.17.14.2011",
+        "name": "Ploso",
+        "type": "DESA",
+        "postalCode": "61453"
+      },
+      {
+        "code": "35.17.14.2012",
+        "name": "Rejoagung",
+        "type": "DESA",
+        "postalCode": "61453"
+      },
+      {
+        "code": "35.17.14.2013",
+        "name": "Tanggungkramat",
+        "type": "DESA",
+        "postalCode": "61453"
+      }
+    ]
+  },
+  {
+    "code": "35.17.15",
+    "name": "Plandaan",
+    "postalCode": "61456",
+    "totalVillages": 13,
+    "villages": [
+      {
+        "code": "35.17.15.2001",
+        "name": "Bangsri",
+        "type": "DESA",
+        "postalCode": "61456"
+      },
+      {
+        "code": "35.17.15.2002",
+        "name": "Darurejo",
+        "type": "DESA",
+        "postalCode": "61456"
+      },
+      {
+        "code": "35.17.15.2003",
+        "name": "Gebangbunder",
+        "type": "DESA",
+        "postalCode": "61456"
+      },
+      {
+        "code": "35.17.15.2004",
+        "name": "Jatimlerek",
+        "type": "DESA",
+        "postalCode": "61456"
+      },
+      {
+        "code": "35.17.15.2005",
+        "name": "Jipurapah",
+        "type": "DESA",
+        "postalCode": "61456"
+      },
+      {
+        "code": "35.17.15.2006",
+        "name": "Kampungbaru",
+        "type": "DESA",
+        "postalCode": "61456"
+      },
+      {
+        "code": "35.17.15.2007",
+        "name": "Karangmojo",
+        "type": "DESA",
+        "postalCode": "61456"
+      },
+      {
+        "code": "35.17.15.2008",
+        "name": "Klitih",
+        "type": "DESA",
+        "postalCode": "61456"
+      },
+      {
+        "code": "35.17.15.2009",
+        "name": "Plabuhan",
+        "type": "DESA",
+        "postalCode": "61456"
+      },
+      {
+        "code": "35.17.15.2010",
+        "name": "Plandaan",
+        "type": "DESA",
+        "postalCode": "61456"
+      },
+      {
+        "code": "35.17.15.2011",
+        "name": "Purisemanding",
+        "type": "DESA",
+        "postalCode": "61456"
+      },
+      {
+        "code": "35.17.15.2012",
+        "name": "Sumberejo",
+        "type": "DESA",
+        "postalCode": "61456"
+      },
+      {
+        "code": "35.17.15.2013",
+        "name": "Tondowulan",
+        "type": "DESA",
+        "postalCode": "61456"
+      }
+    ]
+  },
+  {
+    "code": "35.17.16",
+    "name": "Kabuh",
+    "postalCode": "61455",
+    "totalVillages": 16,
+    "villages": [
+      {
+        "code": "35.17.16.2001",
+        "name": "Banjardowo",
+        "type": "DESA",
+        "postalCode": "61455"
+      },
+      {
+        "code": "35.17.16.2002",
+        "name": "Genenganjasem",
+        "type": "DESA",
+        "postalCode": "61455"
+      },
+      {
+        "code": "35.17.16.2003",
+        "name": "Kabuh",
+        "type": "DESA",
+        "postalCode": "61455"
+      },
+      {
+        "code": "35.17.16.2004",
+        "name": "Karangpakis",
+        "type": "DESA",
+        "postalCode": "61455"
+      },
+      {
+        "code": "35.17.16.2005",
+        "name": "Kauman",
+        "type": "DESA",
+        "postalCode": "61455"
+      },
+      {
+        "code": "35.17.16.2006",
+        "name": "Kedungjati",
+        "type": "DESA",
+        "postalCode": "61455"
+      },
+      {
+        "code": "35.17.16.2007",
+        "name": "Manduro",
+        "type": "DESA",
+        "postalCode": "61455"
+      },
+      {
+        "code": "35.17.16.2008",
+        "name": "Mangunan",
+        "type": "DESA",
+        "postalCode": "61455"
+      },
+      {
+        "code": "35.17.16.2009",
+        "name": "Marmoyo",
+        "type": "DESA",
+        "postalCode": "61455"
+      },
+      {
+        "code": "35.17.16.2010",
+        "name": "Munungkerep",
+        "type": "DESA",
+        "postalCode": "61455"
+      },
+      {
+        "code": "35.17.16.2011",
+        "name": "Pengampon",
+        "type": "DESA",
+        "postalCode": "61455"
+      },
+      {
+        "code": "35.17.16.2012",
+        "name": "Sukodadi",
+        "type": "DESA",
+        "postalCode": "61455"
+      },
+      {
+        "code": "35.17.16.2013",
+        "name": "Sumberaji",
+        "type": "DESA",
+        "postalCode": "61455"
+      },
+      {
+        "code": "35.17.16.2014",
+        "name": "Sumbergondang",
+        "type": "DESA",
+        "postalCode": "61455"
+      },
+      {
+        "code": "35.17.16.2015",
+        "name": "Sumberingin",
+        "type": "DESA",
+        "postalCode": "61455"
+      },
+      {
+        "code": "35.17.16.2016",
+        "name": "Tanjungwadung",
+        "type": "DESA",
+        "postalCode": "61455"
+      }
+    ]
+  },
+  {
+    "code": "35.17.17",
+    "name": "Kudu",
+    "postalCode": "61454",
+    "totalVillages": 11,
+    "villages": [
+      {
+        "code": "35.17.17.2001",
+        "name": "Bakalanrayung",
+        "type": "DESA",
+        "postalCode": "61454"
+      },
+      {
+        "code": "35.17.17.2002",
+        "name": "Bendungan",
+        "type": "DESA",
+        "postalCode": "61454"
+      },
+      {
+        "code": "35.17.17.2003",
+        "name": "Katemas",
+        "type": "DESA",
+        "postalCode": "61454"
+      },
+      {
+        "code": "35.17.17.2004",
+        "name": "Kepuhrejo",
+        "type": "DESA",
+        "postalCode": "61454"
+      },
+      {
+        "code": "35.17.17.2005",
+        "name": "Kudubanjar",
+        "type": "DESA",
+        "postalCode": "61454"
+      },
+      {
+        "code": "35.17.17.2006",
+        "name": "Made",
+        "type": "DESA",
+        "postalCode": "61454"
+      },
+      {
+        "code": "35.17.17.2007",
+        "name": "Menturus",
+        "type": "DESA",
+        "postalCode": "61454"
+      },
+      {
+        "code": "35.17.17.2008",
+        "name": "Randuwatang",
+        "type": "DESA",
+        "postalCode": "61454"
+      },
+      {
+        "code": "35.17.17.2009",
+        "name": "Sidokaton",
+        "type": "DESA",
+        "postalCode": "61454"
+      },
+      {
+        "code": "35.17.17.2010",
+        "name": "Sumberteguh",
+        "type": "DESA",
+        "postalCode": "61454"
+      },
+      {
+        "code": "35.17.17.2011",
+        "name": "Tapen",
+        "type": "DESA",
+        "postalCode": "61454"
+      }
+    ]
+  },
+  {
+    "code": "35.17.18",
+    "name": "Bandarkedungmulyo",
+    "postalCode": "61462",
+    "totalVillages": 11,
+    "villages": [
+      {
+        "code": "35.17.18.2001",
+        "name": "Bandarkedungmulyo",
+        "type": "DESA",
+        "postalCode": "61462"
+      },
+      {
+        "code": "35.17.18.2002",
+        "name": "Banjarsari",
+        "type": "DESA",
+        "postalCode": "61462"
+      },
+      {
+        "code": "35.17.18.2003",
+        "name": "Barongsawahan",
+        "type": "DESA",
+        "postalCode": "61462"
+      },
+      {
+        "code": "35.17.18.2004",
+        "name": "Brangkal",
+        "type": "DESA",
+        "postalCode": "61462"
+      },
+      {
+        "code": "35.17.18.2005",
+        "name": "Brodot",
+        "type": "DESA",
+        "postalCode": "61462"
+      },
+      {
+        "code": "35.17.18.2006",
+        "name": "Gondomanis",
+        "type": "DESA",
+        "postalCode": "61462"
+      },
+      {
+        "code": "35.17.18.2007",
+        "name": "Karangdagangan",
+        "type": "DESA",
+        "postalCode": "61462"
+      },
+      {
+        "code": "35.17.18.2008",
+        "name": "Kayen",
+        "type": "DESA",
+        "postalCode": "61462"
+      },
+      {
+        "code": "35.17.18.2009",
+        "name": "Mojokambang",
+        "type": "DESA",
+        "postalCode": "61462"
+      },
+      {
+        "code": "35.17.18.2010",
+        "name": "Pucangsimo",
+        "type": "DESA",
+        "postalCode": "61462"
+      },
+      {
+        "code": "35.17.18.2011",
+        "name": "Tinggar",
+        "type": "DESA",
+        "postalCode": "61462"
+      }
+    ]
+  },
+  {
+    "code": "35.17.19",
+    "name": "Jogoroto",
+    "postalCode": "61485",
+    "totalVillages": 11,
+    "villages": [
+      {
+        "code": "35.17.19.2001",
+        "name": "Alang-alang Caruban",
+        "type": "DESA",
+        "postalCode": "61485"
+      },
+      {
+        "code": "35.17.19.2002",
+        "name": "Janti",
+        "type": "DESA",
+        "postalCode": "61485"
+      },
+      {
+        "code": "35.17.19.2003",
+        "name": "Jarakkulon",
+        "type": "DESA",
+        "postalCode": "61485"
+      },
+      {
+        "code": "35.17.19.2004",
+        "name": "Jogoroto",
+        "type": "DESA",
+        "postalCode": "61485"
+      },
+      {
+        "code": "35.17.19.2005",
+        "name": "Mayangan",
+        "type": "DESA",
+        "postalCode": "61485"
+      },
+      {
+        "code": "35.17.19.2006",
+        "name": "Ngumpul",
+        "type": "DESA",
+        "postalCode": "61485"
+      },
+      {
+        "code": "35.17.19.2007",
+        "name": "Sambirejo",
+        "type": "DESA",
+        "postalCode": "61485"
+      },
+      {
+        "code": "35.17.19.2008",
+        "name": "Sawiji",
+        "type": "DESA",
+        "postalCode": "61485"
+      },
+      {
+        "code": "35.17.19.2009",
+        "name": "Sukosari",
+        "type": "DESA",
+        "postalCode": "61485"
+      },
+      {
+        "code": "35.17.19.2010",
+        "name": "Sumbermulyo",
+        "type": "DESA",
+        "postalCode": "61485"
+      },
+      {
+        "code": "35.17.19.2011",
+        "name": "Tambar",
+        "type": "DESA",
+        "postalCode": "61485"
+      }
+    ]
+  },
+  {
+    "code": "35.17.20",
+    "name": "Megaluh",
+    "postalCode": "61457",
+    "totalVillages": 13,
+    "villages": [
+      {
+        "code": "35.17.20.2001",
+        "name": "Balonggemek",
+        "type": "DESA",
+        "postalCode": "61457"
+      },
+      {
+        "code": "35.17.20.2002",
+        "name": "Balongsari",
+        "type": "DESA",
+        "postalCode": "61457"
+      },
+      {
+        "code": "35.17.20.2003",
+        "name": "Dukuh Arum",
+        "type": "DESA",
+        "postalCode": "61457"
+      },
+      {
+        "code": "35.17.20.2004",
+        "name": "Gongseng",
+        "type": "DESA",
+        "postalCode": "61457"
+      },
+      {
+        "code": "35.17.20.2005",
+        "name": "Kedungrejo",
+        "type": "DESA",
+        "postalCode": "61457"
+      },
+      {
+        "code": "35.17.20.2006",
+        "name": "Megaluh",
+        "type": "DESA",
+        "postalCode": "61457"
+      },
+      {
+        "code": "35.17.20.2007",
+        "name": "Ngogri",
+        "type": "DESA",
+        "postalCode": "61457"
+      },
+      {
+        "code": "35.17.20.2008",
+        "name": "Pacarpeluk",
+        "type": "DESA",
+        "postalCode": "61457"
+      },
+      {
+        "code": "35.17.20.2009",
+        "name": "Sidomulyo",
+        "type": "DESA",
+        "postalCode": "61457"
+      },
+      {
+        "code": "35.17.20.2010",
+        "name": "Sudimoro",
+        "type": "DESA",
+        "postalCode": "61457"
+      },
+      {
+        "code": "35.17.20.2011",
+        "name": "Sumberagung",
+        "type": "DESA",
+        "postalCode": "61457"
+      },
+      {
+        "code": "35.17.20.2012",
+        "name": "Sumbersari",
+        "type": "DESA",
+        "postalCode": "61457"
+      },
+      {
+        "code": "35.17.20.2013",
+        "name": "Turipinggir",
+        "type": "DESA",
+        "postalCode": "61457"
+      }
+    ]
+  },
+  {
+    "code": "35.17.21",
+    "name": "Ngusikan",
+    "postalCode": "61458",
+    "totalVillages": 11,
+    "villages": [
+      {
+        "code": "35.17.21.2001",
+        "name": "Asemgede",
+        "type": "DESA",
+        "postalCode": "61458"
+      },
+      {
+        "code": "35.17.21.2002",
+        "name": "Cupak",
+        "type": "DESA",
+        "postalCode": "61458"
+      },
+      {
+        "code": "35.17.21.2003",
+        "name": "Keboan",
+        "type": "DESA",
+        "postalCode": "61458"
+      },
+      {
+        "code": "35.17.21.2004",
+        "name": "Kedungbogo",
+        "type": "DESA",
+        "postalCode": "61458"
+      },
+      {
+        "code": "35.17.21.2005",
+        "name": "Ketapangkuning",
+        "type": "DESA",
+        "postalCode": "61458"
+      },
+      {
+        "code": "35.17.21.2006",
+        "name": "Kromong",
+        "type": "DESA",
+        "postalCode": "61458"
+      },
+      {
+        "code": "35.17.21.2007",
+        "name": "Manunggal",
+        "type": "DESA",
+        "postalCode": "61458"
+      },
+      {
+        "code": "35.17.21.2008",
+        "name": "Mojodanu",
+        "type": "DESA",
+        "postalCode": "61458"
+      },
+      {
+        "code": "35.17.21.2009",
+        "name": "Ngampel",
+        "type": "DESA",
+        "postalCode": "61458"
+      },
+      {
+        "code": "35.17.21.2010",
+        "name": "Ngusikan",
+        "type": "DESA",
+        "postalCode": "61458"
+      },
+      {
+        "code": "35.17.21.2011",
+        "name": "Sumbernongko",
+        "type": "DESA",
+        "postalCode": "61458"
+      }
+    ]
+  }
+]
