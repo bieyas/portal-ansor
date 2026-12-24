@@ -35,8 +35,10 @@ export default buildConfig({
         Logo: '@/components/admin/AdminLogo',
         Icon: '@/components/admin/AdminIcon',
       },
+      beforeNavLinks: ['@/components/admin/SidebarBrand'],
+      afterLogin: ['@/components/admin/AfterLogin'],
       beforeDashboard: ['@/components/admin/BeforeDashboard'],
-      actions: ['@/components/admin/UpdateBell'],
+      actions: ['@/components/admin/UpdateBell', '@/components/admin/HeaderProfilePill'],
       views: {
         systemUpdate: {
           Component: '@/components/admin/SystemUpdateView',
