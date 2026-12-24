@@ -24,7 +24,9 @@ set -euo pipefail
 SRC_DB="ansor_konfercab_prod"
 DST_DB="ansor_portal"
 TMP_DIR="$(mktemp -d)"
-trap 'rm -rf "$TMP_DIR"' EXIT
+sudo chown postgres:postgres "$TMP_DIR"
+sudo chmod 700 "$TMP_DIR"
+trap 'sudo rm -rf "$TMP_DIR"' EXIT
 
 echo "▶ [1/4] Mengekspor data organisasi dari ${SRC_DB} (read-only)..."
 
@@ -98,7 +100,7 @@ sudo -u postgres psql -d "$SRC_DB" -c "\copy (
   LEFT JOIN villages v ON v.id = o.village_id
 ) TO '${TMP_DIR}/archives.csv' WITH CSV HEADER"
 
-chmod 600 "${TMP_DIR}"/*.csv
+sudo chmod 600 "${TMP_DIR}"/*.csv || true
 
 echo "▶ [2/4] Mengimpor ke tabel organisasi & privat pada ${DST_DB}..."
 

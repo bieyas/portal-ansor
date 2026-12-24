@@ -63,25 +63,41 @@ async function main() {
     await runCommand(
       'pnpm',
       ['install', '--frozen-lockfile'],
-      '2/4 Memperbarui dependensi (pnpm install)...',
+      '2/5 Memperbarui dependensi (pnpm install)...',
     )
 
     await runCommand(
       'pnpm',
       ['build'],
-      '3/4 Membangun aplikasi produksi (Next.js + Payload CMS)...',
+      '3/5 Membangun aplikasi produksi (Next.js + Payload CMS)...',
     )
+
+    // Sinkronisasi skema database secara idempotent (non-destruktif)
+    setState({
+      status: 'running',
+      step: '4/5 Sinkronisasi skema database PostgreSQL...',
+      toCommit,
+    })
+    try {
+      await runCommand(
+        'env',
+        ['NODE_ENV=development', 'pnpm', 'seed'],
+        '4/5 Sinkronisasi skema database PostgreSQL...',
+      )
+    } catch {
+      appendLog('ℹ️ Melewati sinkronisasi skema otomatis; lanjut ke reload PM2.\n')
+    }
 
     setState({
       status: 'reloading',
-      step: '4/4 Memuat ulang server PM2 (ansor-portal)...',
+      step: '5/5 Memuat ulang server PM2 (ansor-portal)...',
       toCommit,
     })
-    appendLog('\n▶ 4/4 Memuat ulang proses PM2 (ansor-portal)...\n')
+    appendLog('\n▶ 5/5 Memuat ulang proses PM2 (ansor-portal)...\n')
 
     // Cek apakah PM2 tersedia di server produksi
     try {
-      await runCommand('pm2', ['reload', 'ecosystem.config.cjs', '--env', 'production'], '4/4 Reload PM2 ansor-portal...')
+      await runCommand('pm2', ['reload', 'ecosystem.config.cjs', '--env', 'production'], '5/5 Reload PM2 ansor-portal...')
     } catch {
       appendLog('ℹ️ PM2 tidak aktif di environment ini; melewati langkah reload PM2.\n')
     }
