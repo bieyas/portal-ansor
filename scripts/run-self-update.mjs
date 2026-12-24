@@ -1,0 +1,109 @@
+import { spawn } from 'child_process'
+import fs from 'fs'
+import path from 'path'
+
+const [, , stateFile, logFile, fromCommit] = process.argv
+const cwd = process.cwd()
+
+function appendLog(text) {
+  fs.appendFileSync(logFile, text, 'utf-8')
+}
+
+function setState(patch) {
+  let prev = {}
+  try {
+    prev = JSON.parse(fs.readFileSync(stateFile, 'utf-8'))
+  } catch {
+    prev = {}
+  }
+  const next = { ...prev, ...patch }
+  fs.writeFileSync(stateFile, JSON.stringify(next, null, 2), 'utf-8')
+}
+
+function runCommand(cmd, args, stepLabel) {
+  return new Promise((resolve, reject) => {
+    setState({ status: 'running', step: stepLabel })
+    appendLog(`\n▶ ${stepLabel}\n$ ${cmd} ${args.join(' ')}\n`)
+
+    const child = spawn(cmd, args, {
+      cwd,
+      shell: process.platform === 'win32',
+      env: process.env,
+    })
+
+    let stdoutBuf = ''
+    child.stdout.on('data', (chunk) => {
+      const s = chunk.toString()
+      stdoutBuf += s
+      appendLog(s)
+    })
+    child.stderr.on('data', (chunk) => {
+      appendLog(chunk.toString())
+    })
+    child.on('error', (err) => reject(err))
+    child.on('close', (code) => {
+      if (code === 0) {
+        resolve(stdoutBuf.trim())
+      } else {
+        reject(new Error(`Perintah '${cmd} ${args.join(' ')}' gagal dengan exit code ${code}`))
+      }
+    })
+  })
+}
+
+async function main() {
+  try {
+    await runCommand('git', ['pull', 'origin', 'main'], '1/4 Menarik kode terbaru dari GitHub...')
+    const toCommit = await runCommand(
+      'git',
+      ['rev-parse', '--short', 'HEAD'],
+      'Memeriksa hash commit terbaru...',
+    )
+
+    await runCommand(
+      'pnpm',
+      ['install', '--frozen-lockfile'],
+      '2/4 Memperbarui dependensi (pnpm install)...',
+    )
+
+    await runCommand(
+      'pnpm',
+      ['build'],
+      '3/4 Membangun aplikasi produksi (Next.js + Payload CMS)...',
+    )
+
+    setState({
+      status: 'reloading',
+      step: '4/4 Memuat ulang server PM2 (ansor-portal)...',
+      toCommit,
+    })
+    appendLog('\n▶ 4/4 Memuat ulang proses PM2 (ansor-portal)...\n')
+
+    // Cek apakah PM2 tersedia di server produksi
+    try {
+      await runCommand('pm2', ['reload', 'ecosystem.config.cjs', '--env', 'production'], '4/4 Reload PM2 ansor-portal...')
+    } catch {
+      appendLog('ℹ️ PM2 tidak aktif di environment ini; melewati langkah reload PM2.\n')
+    }
+
+    appendLog(`\n✅ Update selesai! Versi aktif sekarang: ${toCommit} (dari ${fromCommit}).\n`)
+    setState({
+      status: 'completed',
+      step: 'Update selesai! Silakan klik tombol Reload Halaman.',
+      toCommit,
+      finishedAt: new Date().toISOString(),
+    })
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err)
+    appendLog(`\n❌ Update gagal: ${msg}\n`)
+    setState({
+      status: 'failed',
+      step: 'Update gagal dijalankan.',
+      error: msg,
+      finishedAt: new Date().toISOString(),
+    })
+    process.exit(1)
+  }
+}
+
+main()

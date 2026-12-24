@@ -25,9 +25,24 @@ export default buildConfig({
     user: Users.slug,
     meta: {
       titleSuffix: '— CMS PC GP Ansor Jombang',
+      icons: [{ rel: 'icon', type: 'image/png', url: '/favicon.png' }],
     },
     importMap: {
       baseDir: path.resolve(dirname),
+    },
+    components: {
+      graphics: {
+        Logo: '@/components/admin/AdminLogo',
+        Icon: '@/components/admin/AdminIcon',
+      },
+      beforeDashboard: ['@/components/admin/BeforeDashboard'],
+      actions: ['@/components/admin/UpdateBell'],
+      views: {
+        systemUpdate: {
+          Component: '@/components/admin/SystemUpdateView',
+          path: '/system-update',
+        },
+      },
     },
   },
   collections: [Posts, Categories, Tags, Media, Pac, Ranting, Events, Documents, Users],
