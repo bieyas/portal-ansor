@@ -1402,3 +1402,558 @@ textarea[name='arabicOpening'] {
   justify-content: flex-end;
   gap: 0.65rem;
 }
+
+
+/* ============================================================================
+ * 11. Modern Newsroom Editorial Desk (/admin/collections/posts & List Views)
+ * ============================================================================ */
+
+/* Header Halaman Koleksi & Tombol Create New Bawaan Payload */
+.list-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.35rem;
+}
+
+.list-header h1,
+.list-header__title {
+  font-family: var(--font-heading) !important;
+  font-size: 1.55rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--ansor-text-Heading) !important;
+}
+
+/* Ubah pill abu-abu kecil "Create New" bawaan Payload jadi tombol hijau tegas */
+.list-header a[href$='/create'] .pill,
+.list-header__create-new-button.pill,
+a.list-header__create-new-button {
+  background: linear-gradient(180deg, #126b41 0%, #0d5231 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 10px !important;
+  padding: 0.46rem 0.95rem !important;
+  font-family: var(--font-heading) !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+  box-shadow: 0 2px 8px rgba(8, 59, 36, 0.18) !important;
+  text-decoration: none !important;
+  transition: all 0.15s ease !important;
+}
+
+.list-header a[href$='/create']:hover .pill,
+a.list-header__create-new-button:hover {
+  background: linear-gradient(180deg, #0f5c38 0%, #083b24 100%) !important;
+  transform: translateY(-1px);
+}
+
+/* Toolbar Search, Columns & Filters */
+.list-controls {
+  background: var(--ansor-surface) !important;
+  border: 1px solid var(--ansor-border) !important;
+  border-radius: 14px !important;
+  padding: 0.65rem 0.85rem !important;
+  box-shadow: var(--ansor-shadow-sm) !important;
+  margin-bottom: 0.9rem !important;
+}
+
+.list-controls__wrap {
+  gap: 0.6rem !important;
+}
+
+.search-filter {
+  background: var(--ansor-surface-subtle) !important;
+  border: 1px solid var(--ansor-border) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+.search-filter__input {
+  background: transparent !important;
+  font-size: 0.85rem !important;
+  color: var(--ansor-text-main) !important;
+}
+
+.list-controls .pill {
+  border-radius: 9px !important;
+  background: var(--ansor-surface-subtle) !important;
+  border: 1px solid var(--ansor-border) !important;
+  color: var(--ansor-text-main) !important;
+  font-family: var(--font-heading) !important;
+  font-weight: 600 !important;
+  font-size: 0.78rem !important;
+}
+
+.list-controls .pill:hover {
+  border-color: var(--ansor-primary) !important;
+  background: var(--ansor-surface-hover) !important;
+}
+
+/* 1-Click Editorial Filter Tabs (beforeListTable) */
+.ansor-posts-desk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.95rem;
+  padding: 0.55rem 0.65rem;
+  background: var(--ansor-surface);
+  border: 1px solid var(--ansor-border);
+  border-radius: 14px;
+  box-shadow: var(--ansor-shadow-sm);
+}
+
+.ansor-posts-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ansor-posts-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.44rem 0.8rem;
+  border-radius: 10px;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ansor-text-muted) !important;
+  background: transparent;
+  border: 1px solid transparent;
+  text-decoration: none !important;
+  transition: all 0.15s ease;
+}
+
+.ansor-posts-tab:hover {
+  background: var(--ansor-surface-hover);
+  color: var(--ansor-text-main) !important;
+}
+
+.ansor-posts-tab.is-active {
+  background: linear-gradient(135deg, #083b24 0%, #0f5c38 100%);
+  color: #ffffff !important;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(8, 59, 36, 0.2);
+}
+
+.ansor-posts-tab__count {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: var(--ansor-surface-subtle);
+  color: var(--ansor-text-muted);
+  border: 1px solid var(--ansor-border);
+}
+
+.ansor-posts-tab.is-active .ansor-posts-tab__count {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fde68a;
+  border-color: transparent;
+}
+
+.ansor-posts-tab.is-urgent:not(.is-active) .ansor-posts-tab__count {
+  background: #fef3c7;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+.ansor-tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.ansor-tab-dot--all {
+  background: #64748b;
+}
+
+.ansor-tab-dot--published {
+  background: #16a34a;
+}
+
+.ansor-tab-dot--pending {
+  background: #f59e0b;
+}
+
+.ansor-tab-dot--draft {
+  background: #94a3b8;
+}
+
+.ansor-posts-tab__star {
+  color: #d97706;
+}
+
+.ansor-posts-tab.is-active .ansor-posts-tab__star {
+  color: #fde047;
+}
+
+.ansor-posts-create-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.98rem;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #deb041 0%, #c48f24 100%);
+  color: #0f172a !important;
+  font-family: var(--font-heading);
+  font-size: 0.79rem;
+  font-weight: 800;
+  text-decoration: none !important;
+  box-shadow: 0 2px 8px rgba(200, 150, 46, 0.25);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.ansor-posts-create-cta:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+/* Custom Cell 1: Judul + Thumbnail 16:10 + Sub-Info + Preview Link */
+.collection-list .table [class^='cell-title'] > * {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  overflow: visible !important;
+}
+
+.ansor-cell-title {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 290px;
+  max-width: 520px;
+  padding: 0.1rem 0;
+}
+
+.ansor-cell-title__thumb {
+  width: 60px;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--ansor-surface-subtle);
+  border: 1px solid var(--ansor-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ansor-cell-title__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ansor-cell-title__thumb-empty {
+  color: var(--ansor-text-muted);
+  opacity: 0.55;
+  display: inline-flex;
+}
+
+.ansor-cell-title__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+.ansor-cell-title__link {
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ansor-text-main) !important;
+  text-decoration: none !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  transition: color 0.14s ease;
+}
+
+.ansor-cell-title__link:hover {
+  color: var(--ansor-emerald) !important;
+}
+
+.ansor-cell-title__sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.71rem;
+  color: var(--ansor-text-muted);
+}
+
+.ansor-cell-title__meta,
+.ansor-cell-title__pac {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+}
+
+.ansor-cell-title__pac {
+  color: var(--ansor-emerald);
+  font-weight: 600;
+}
+
+.ansor-cell-title__preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 5px;
+  background: rgba(21, 128, 61, 0.1);
+  color: var(--ansor-emerald) !important;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.67rem;
+  text-decoration: none !important;
+  transition: background-color 0.14s ease;
+}
+
+.ansor-cell-title__preview:hover {
+  background: var(--ansor-primary);
+  color: #ffffff !important;
+}
+
+/* Custom Cell 2: Chip Rubrik */
+.ansor-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.62rem;
+  border-radius: 7px;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ansor-cat-chip--emerald,
+.ansor-cat-chip--default {
+  background: rgba(21, 128, 61, 0.11);
+  color: #15803d;
+}
+
+.ansor-cat-chip--forest {
+  background: rgba(8, 59, 36, 0.12);
+  color: #083b24;
+}
+
+html[data-theme='dark'] .ansor-cat-chip--forest {
+  background: rgba(110, 231, 183, 0.14);
+  color: #6ee7b7;
+}
+
+.ansor-cat-chip--teal {
+  background: rgba(13, 148, 136, 0.12);
+  color: #0f766e;
+}
+
+html[data-theme='dark'] .ansor-cat-chip--teal {
+  color: #5eead4;
+}
+
+.ansor-cat-chip--amber,
+.ansor-cat-chip--gold {
+  background: rgba(217, 119, 6, 0.13);
+  color: #b45309;
+}
+
+html[data-theme='dark'] .ansor-cat-chip--amber,
+html[data-theme='dark'] .ansor-cat-chip--gold {
+  color: #fcd34d;
+}
+
+.ansor-cat-chip--blue {
+  background: rgba(37, 99, 235, 0.11);
+  color: #1d4ed8;
+}
+
+html[data-theme='dark'] .ansor-cat-chip--blue {
+  color: #93c5fd;
+}
+
+/* Custom Cell 3: Status Pill Berindikator Titik */
+.ansor-post-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.68rem;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ansor-post-status__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+}
+
+.ansor-post-status--published {
+  background: rgba(22, 163, 74, 0.13);
+  color: #15803d;
+}
+
+.ansor-post-status--published .ansor-post-status__dot {
+  background: #16a34a;
+}
+
+html[data-theme='dark'] .ansor-post-status--published {
+  color: #86efac;
+}
+
+.ansor-post-status--pending {
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+}
+
+.ansor-post-status--pending .ansor-post-status__dot {
+  background: #f59e0b;
+}
+
+html[data-theme='dark'] .ansor-post-status--pending {
+  color: #fde68a;
+}
+
+.ansor-post-status--draft {
+  background: rgba(100, 116, 139, 0.14);
+  color: var(--ansor-text-muted);
+}
+
+.ansor-post-status--draft .ansor-post-status__dot {
+  background: #94a3b8;
+}
+
+/* Custom Cell 4: Sorotan (Headline & Pilihan Editor, tanpa true/false) */
+.ansor-highlight-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.ansor-highlight-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.52rem;
+  border-radius: 6px;
+  font-family: var(--font-heading);
+  font-size: 0.69rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ansor-highlight-badge--headline {
+  background: linear-gradient(135deg, rgba(200, 150, 46, 0.22), rgba(245, 158, 11, 0.16));
+  color: #92400e;
+  border: 1px solid rgba(200, 150, 46, 0.35);
+}
+
+html[data-theme='dark'] .ansor-highlight-badge--headline {
+  color: #fde68a;
+}
+
+.ansor-highlight-badge--pick {
+  background: rgba(21, 128, 61, 0.12);
+  color: #15803d;
+}
+
+html[data-theme='dark'] .ansor-highlight-badge--pick {
+  color: #86efac;
+}
+
+.ansor-highlight-empty {
+  font-size: 0.74rem;
+  color: var(--ansor-text-muted);
+  opacity: 0.7;
+}
+
+/* Custom Cell 5 & 6: Pembaca (Views) & Tanggal Indonesia */
+.ansor-views-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-heading);
+  font-size: 0.79rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ansor-text-main);
+  white-space: nowrap;
+}
+
+.ansor-views-cell svg {
+  color: var(--ansor-text-muted);
+}
+
+.ansor-date-cell {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.28;
+  white-space: nowrap;
+}
+
+.ansor-date-cell__date {
+  font-family: var(--font-heading);
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--ansor-text-main);
+}
+
+.ansor-date-cell__time {
+  font-size: 0.69rem;
+  color: var(--ansor-text-muted);
+}
+
+/* Floating Bulk Action Dock & Paginasi Bawah Tabel */
+.collection-list__list-selection {
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  bottom: 1.25rem !important;
+  width: auto !important;
+  max-width: calc(100vw - 2rem) !important;
+  padding: 0.65rem 1.15rem !important;
+  border-radius: 999px !important;
+  background: #083b24 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(253, 230, 138, 0.35) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32) !important;
+}
+
+.collection-list__list-selection .btn,
+.collection-list__list-selection button {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  padding: 0.32rem 0.85rem !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+}
+
+.collection-list__list-selection .btn:hover,
+.collection-list__list-selection button:hover {
+  background: var(--ansor-gold) !important;
+  color: #0f172a !important;
+}
+
+.collection-list__page-controls {
+  margin-top: 1rem !important;
+  padding: 0.75rem 1rem !important;
+  background: var(--ansor-surface) !important;
+  border: 1px solid var(--ansor-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--ansor-shadow-sm) !important;
+}

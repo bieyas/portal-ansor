@@ -26,8 +26,12 @@ export const Posts: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'category', 'status', 'isHeadline', 'publishedAt'],
+    defaultColumns: ['title', 'category', 'status', 'isHeadline', 'views', 'publishedAt'],
+    listSearchableFields: ['title', 'excerpt', 'slug'],
     group: 'Konten & Media',
+    components: {
+      beforeListTable: ['@/components/admin/posts/PostsListTabs'],
+    },
   },
   access: {
     read: readPostsAccess,
@@ -79,9 +83,14 @@ export const Posts: CollectionConfig = {
   fields: [
     {
       name: 'title',
-      label: 'Judul Artikel / Berita',
+      label: 'Judul & Informasi Naskah',
       type: 'text',
       required: true,
+      admin: {
+        components: {
+          Cell: '@/components/admin/posts/PostTitleCell',
+        },
+      },
     },
     {
       name: 'slug',
@@ -134,11 +143,16 @@ export const Posts: CollectionConfig = {
       fields: [
         {
           name: 'category',
-          label: 'Rubrik / Kategori',
+          label: 'Rubrik',
           type: 'relationship',
           relationTo: 'categories',
           required: true,
           index: true,
+          admin: {
+            components: {
+              Cell: '@/components/admin/posts/PostCategoryCell',
+            },
+          },
         },
         {
           name: 'pac',
@@ -170,6 +184,9 @@ export const Posts: CollectionConfig = {
       ],
       admin: {
         position: 'sidebar',
+        components: {
+          Cell: '@/components/admin/posts/PostStatusCell',
+        },
       },
     },
     {
@@ -181,11 +198,14 @@ export const Posts: CollectionConfig = {
         date: {
           pickerAppearance: 'dayAndTime',
         },
+        components: {
+          Cell: '@/components/admin/posts/PostDateCell',
+        },
       },
     },
     {
       name: 'isHeadline',
-      label: 'Jadikan Headline Utama',
+      label: 'Sorotan',
       type: 'checkbox',
       defaultValue: false,
       access: {
@@ -194,6 +214,10 @@ export const Posts: CollectionConfig = {
       },
       admin: {
         position: 'sidebar',
+        description: 'Centang untuk menampilkan artikel ini di Hero Headline utama beranda.',
+        components: {
+          Cell: '@/components/admin/posts/PostHighlightCell',
+        },
       },
     },
     {
@@ -211,12 +235,15 @@ export const Posts: CollectionConfig = {
     },
     {
       name: 'views',
-      label: 'Jumlah Pembaca',
+      label: 'Pembaca',
       type: 'number',
       defaultValue: 0,
       admin: {
         position: 'sidebar',
         readOnly: true,
+        components: {
+          Cell: '@/components/admin/posts/PostViewsCell',
+        },
       },
     },
     {

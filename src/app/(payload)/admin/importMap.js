@@ -1,3 +1,4 @@
+import { default as default_8885aa2b1580e78a7d0f5068b8c134df } from '@/components/admin/posts/PostTitleCell'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { LexicalDiffComponent as LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -21,6 +22,12 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { default as default_41dda3fe929bee5542725ba746c3a603 } from '@/components/admin/posts/PostCategoryCell'
+import { default as default_65352a2e1ffa55c22eb091bd0df57835 } from '@/components/admin/posts/PostStatusCell'
+import { default as default_8df75d3951b96bcf9d592cbbfb47e50e } from '@/components/admin/posts/PostDateCell'
+import { default as default_8a04c3b91f68c9d87a4b7fa6357d8a55 } from '@/components/admin/posts/PostHighlightCell'
+import { default as default_056dafa7288216de7279e6346b3035e4 } from '@/components/admin/posts/PostViewsCell'
+import { default as default_0fad811ef33f293b49566e9e40456393 } from '@/components/admin/posts/PostsListTabs'
 import { default as default_2623bc737c612ce9420322f2210a7f19 } from '@/components/admin/AdminNav'
 import { default as default_d500ae2ad98a0a33d640ae0ac1a3417c } from '@/components/admin/AdminIcon'
 import { default as default_b80a86fce1072afc84cd6a430a965697 } from '@/components/admin/AdminLogo'
@@ -33,6 +40,7 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "@/components/admin/posts/PostTitleCell#default": default_8885aa2b1580e78a7d0f5068b8c134df,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#LexicalDiffComponent": LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e,
@@ -56,6 +64,12 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@/components/admin/posts/PostCategoryCell#default": default_41dda3fe929bee5542725ba746c3a603,
+  "@/components/admin/posts/PostStatusCell#default": default_65352a2e1ffa55c22eb091bd0df57835,
+  "@/components/admin/posts/PostDateCell#default": default_8df75d3951b96bcf9d592cbbfb47e50e,
+  "@/components/admin/posts/PostHighlightCell#default": default_8a04c3b91f68c9d87a4b7fa6357d8a55,
+  "@/components/admin/posts/PostViewsCell#default": default_056dafa7288216de7279e6346b3035e4,
+  "@/components/admin/posts/PostsListTabs#default": default_0fad811ef33f293b49566e9e40456393,
   "@/components/admin/AdminNav#default": default_2623bc737c612ce9420322f2210a7f19,
   "@/components/admin/AdminIcon#default": default_d500ae2ad98a0a33d640ae0ac1a3417c,
   "@/components/admin/AdminLogo#default": default_b80a86fce1072afc84cd6a430a965697,
