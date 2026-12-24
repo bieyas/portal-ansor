@@ -4,6 +4,10 @@ import { isAuthenticated, isEditorOrAdmin } from '../access/roles'
 
 export const Media: CollectionConfig = {
   slug: 'media',
+  labels: {
+    singular: 'Berkas Media',
+    plural: 'Pustaka Media',
+  },
   admin: {
     group: 'Konten & Media',
     useAsTitle: 'alt',

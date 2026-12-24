@@ -3,6 +3,10 @@ import { isAuthenticated, isEditorOrAdmin } from '../access/roles'
 
 export const Tags: CollectionConfig = {
   slug: 'tags',
+  labels: {
+    singular: 'Tag Topik',
+    plural: 'Tag Topik',
+  },
   admin: {
     useAsTitle: 'name',
     group: 'Konten & Media',

@@ -3,6 +3,10 @@ import { isSuperAdmin, isSuperAdminField } from '../access/roles'
 
 export const Users: CollectionConfig = {
   slug: 'users',
+  labels: {
+    singular: 'Pengguna Redaksi',
+    plural: 'Pengguna & Redaksi',
+  },
   auth: true,
   admin: {
     useAsTitle: 'fullName',

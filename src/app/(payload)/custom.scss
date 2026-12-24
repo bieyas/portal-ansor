@@ -137,176 +137,316 @@ h4,
   border-color: var(--ansor-primary) !important;
 }
 
-/* 3. Sidebar Navigasi Kiri — Ansor Forest Executive */
-.nav {
-  background: linear-gradient(180deg, #052818 0%, #083b24 55%, #07321f 100%) !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
-  box-shadow: 4px 0 24px rgba(5, 38, 23, 0.08);
+/* 3. Executive Newsroom Sidebar 3-Zona (.ansor-exec-nav) */
+@media (min-width: 1025px) {
+  :root {
+    --nav-width: 272px;
+  }
 }
 
-.nav__wrap,
-.nav__scroll {
+.nav.ansor-exec-nav {
+  background: linear-gradient(180deg, #042214 0%, #073520 55%, #052918 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 6px 0 28px rgba(4, 34, 20, 0.14);
+  padding: 0 !important;
+}
+
+.ansor-exec-nav__shell {
+  padding: 0 !important;
+  height: 100%;
+  max-height: 100dvh;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
   color: #e2f5ea !important;
 }
 
-/* Brand Lockup di Puncak Sidebar (selaras masthead portal) */
-.ansor-sidebar-brand {
-  margin: 0 0 1.15rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+/* ZONA 1: Sticky Top Brand Header (Tanpa Ruang Kosong) */
+.ansor-exec-nav__top {
+  flex-shrink: 0;
+  padding: 1rem 1rem 0.95rem 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(4, 30, 18, 0.55);
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
 }
 
-.ansor-sidebar-brand__lockup {
+.ansor-exec-nav__brand {
   display: flex;
   align-items: center;
   gap: 0.7rem;
   text-decoration: none !important;
+  min-width: 0;
 }
 
-.ansor-sidebar-brand__logo-box {
-  width: 42px;
-  height: 42px;
-  border-radius: 11px;
+.ansor-exec-nav__logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
   background: #ffffff;
   padding: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 0 0 0 2px rgba(200, 150, 46, 0.45);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22), 0 0 0 2px rgba(200, 150, 46, 0.48);
 }
 
-.ansor-sidebar-brand__logo-box img {
+.ansor-exec-nav__logo img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.ansor-sidebar-brand__title {
+.ansor-exec-nav__brand-text {
+  min-width: 0;
+}
+
+.ansor-exec-nav__brand-title {
   font-family: var(--font-heading);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #ffffff;
   line-height: 1.15;
+  white-space: nowrap;
 }
 
-.ansor-sidebar-brand__title span {
+.ansor-exec-nav__brand-title span {
   color: #6ee7b7;
 }
 
-.ansor-sidebar-brand__subtitle {
-  font-size: 0.68rem;
+.ansor-exec-nav__brand-sub {
+  font-size: 0.67rem;
   font-weight: 500;
-  color: rgba(209, 250, 229, 0.72);
+  color: rgba(209, 250, 229, 0.7);
   margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.ansor-sidebar-brand__nav {
+.ansor-exec-nav__collapse-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #d1fae5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ansor-exec-nav__collapse-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fde68a;
+  border-color: rgba(253, 230, 138, 0.35);
+}
+
+/* ZONA 2: Scrollable Menu Area dengan Thin Scrollbar */
+.ansor-exec-nav__menu {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.85rem 0.8rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(167, 243, 208, 0.22) transparent;
+}
+
+.ansor-exec-nav__menu::-webkit-scrollbar {
+  width: 5px;
+}
+
+.ansor-exec-nav__menu::-webkit-scrollbar-thumb {
+  background: rgba(167, 243, 208, 0.22);
+  border-radius: 999px;
+}
+
+.ansor-exec-nav__primary {
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ansor-exec-nav__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ansor-exec-nav__group-header {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-}
-
-.ansor-sidebar-brand__pill {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.46rem 0.68rem;
-  border-radius: 8px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.86) !important;
-  background: rgba(255, 255, 255, 0.06);
-  text-decoration: none !important;
-  transition: all 0.15s ease;
-}
-
-.ansor-sidebar-brand__pill:hover {
-  background: rgba(255, 255, 255, 0.13);
-  color: #ffffff !important;
-}
-
-.ansor-sidebar-brand__pill.is-active {
-  background: linear-gradient(90deg, rgba(200, 150, 46, 0.28), rgba(200, 150, 46, 0.12));
-  color: #fde68a !important;
-  border: 1px solid rgba(200, 150, 46, 0.4);
+  justify-content: space-between;
+  padding: 0.3rem 0.55rem;
+  background: transparent;
+  border: none;
+  color: rgba(167, 243, 208, 0.72);
+  font-family: var(--font-heading);
+  font-size: 0.67rem;
   font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
-.ansor-sidebar-brand__portal-link {
+.ansor-exec-nav__group-header:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.ansor-exec-nav__chevron {
+  transition: transform 0.18s ease;
+  transform: rotate(-90deg);
+  opacity: 0.8;
+}
+
+.ansor-exec-nav__chevron.is-open {
+  transform: rotate(0deg);
+}
+
+.ansor-exec-nav__group-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Item Menu Berikon Vektor */
+.ansor-exec-nav__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.68rem;
+  padding: 0.56rem 0.72rem;
+  border-radius: 10px;
+  color: rgba(241, 248, 244, 0.84) !important;
+  font-size: 0.835rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.ansor-exec-nav__icon {
+  flex-shrink: 0;
+  color: rgba(167, 243, 208, 0.75);
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.ansor-exec-nav__label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ansor-exec-nav__item:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff !important;
+}
+
+.ansor-exec-nav__item:hover .ansor-exec-nav__icon {
+  color: #a7f3d0;
+}
+
+/* Active State Presisi Tinggi */
+.ansor-exec-nav__item.is-active {
+  background: linear-gradient(
+    90deg,
+    rgba(200, 150, 46, 0.28) 0%,
+    rgba(21, 128, 61, 0.22) 100%
+  );
+  color: #fef08a !important;
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--ansor-gold), 0 2px 10px rgba(0, 0, 0, 0.14);
+}
+
+.ansor-exec-nav__item.is-active .ansor-exec-nav__icon {
+  color: #fde047;
+}
+
+/* Live Badge Antrean Review */
+.ansor-exec-nav__badge {
+  flex-shrink: 0;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #0f172a;
+  font-family: var(--font-heading);
+  font-size: 0.69rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.46rem 0.6rem;
-  border-radius: 8px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #a7f3d0 !important;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(167, 243, 208, 0.18);
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+}
+
+/* ZONA 3: Sticky Bottom Footer */
+.ansor-exec-nav__footer {
+  flex-shrink: 0;
+  padding: 0.78rem 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(3, 24, 14, 0.72);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.ansor-exec-nav__footer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.52rem 0.6rem;
+  border-radius: 9px;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
   text-decoration: none !important;
   transition: all 0.15s ease;
 }
 
-.ansor-sidebar-brand__portal-link:hover {
-  background: rgba(16, 185, 129, 0.24);
+.ansor-exec-nav__footer-btn--portal {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(167, 243, 208, 0.22);
+  color: #a7f3d0 !important;
+}
+
+.ansor-exec-nav__footer-btn--portal:hover {
+  background: rgba(16, 185, 129, 0.26);
   color: #ffffff !important;
 }
 
-.nav-group {
-  margin-bottom: 0.85rem !important;
+.ansor-exec-nav__footer-btn--logout {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fecaca !important;
 }
 
-.nav-group__label,
-.nav-group__toggle {
-  color: rgba(167, 243, 208, 0.78) !important;
-  font-family: var(--font-heading) !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.06em !important;
-  text-transform: uppercase !important;
-  font-size: 0.68rem !important;
-}
-
-.nav__link {
-  color: rgba(241, 248, 244, 0.84) !important;
-  border-radius: 9px !important;
-  padding: 7px 11px !important;
-  margin-bottom: 3px !important;
-  font-size: 0.84rem !important;
-  font-weight: 500 !important;
-  transition: all 0.15s ease !important;
-}
-
-.nav__link:hover {
-  background-color: rgba(255, 255, 255, 0.09) !important;
+.ansor-exec-nav__footer-btn--logout:hover {
+  background: rgba(220, 38, 38, 0.25);
+  border-color: rgba(248, 113, 113, 0.45);
   color: #ffffff !important;
-  transform: translateX(2px);
 }
 
-.nav__link.active,
-.nav__link[aria-current='page'] {
-  background: linear-gradient(90deg, rgba(200, 150, 46, 0.26) 0%, rgba(200, 150, 46, 0.08) 100%) !important;
-  color: #fef08a !important;
-  font-weight: 700 !important;
-  box-shadow: inset 3px 0 0 var(--ansor-gold) !important;
-}
-
-.nav__link-indicator {
-  display: none !important;
-}
-
-.nav__controls,
-.nav__log-out {
-  color: #d1fae5 !important;
-}
-
-.nav__log-out:hover {
-  color: #fde68a !important;
+/* Perjelas kontras tombol buka sidebar (hamburger) di App Header */
+.nav-toggler svg .stroke,
+.hamburger svg .stroke {
+  stroke: var(--ansor-text-main) !important;
 }
 
 /* 4. Sticky Glassmorphism Top Header & Profile Pill */

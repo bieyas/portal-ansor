@@ -31,11 +31,11 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     components: {
+      Nav: '@/components/admin/AdminNav',
       graphics: {
         Logo: '@/components/admin/AdminLogo',
         Icon: '@/components/admin/AdminIcon',
       },
-      beforeNavLinks: ['@/components/admin/SidebarBrand'],
       afterLogin: ['@/components/admin/AfterLogin'],
       beforeDashboard: ['@/components/admin/BeforeDashboard'],
       actions: ['@/components/admin/UpdateBell', '@/components/admin/HeaderProfilePill'],

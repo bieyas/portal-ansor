@@ -21,13 +21,13 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { default as default_2623bc737c612ce9420322f2210a7f19 } from '@/components/admin/AdminNav'
 import { default as default_d500ae2ad98a0a33d640ae0ac1a3417c } from '@/components/admin/AdminIcon'
 import { default as default_b80a86fce1072afc84cd6a430a965697 } from '@/components/admin/AdminLogo'
 import { default as default_520a31561c9658d12d6ed3f8882db566 } from '@/components/admin/UpdateBell'
 import { default as default_266e1c7f96f06136e68ec7cd769d2781 } from '@/components/admin/HeaderProfilePill'
 import { default as default_6a939e3ae102175ed2f525abdce61336 } from '@/components/admin/AfterLogin'
 import { default as default_915324d4628771dbb8d31cdc4601c33e } from '@/components/admin/BeforeDashboard'
-import { default as default_9ba48ed93224f52f2e336aa21f9636b2 } from '@/components/admin/SidebarBrand'
 import { default as default_4554a15f9ca7c2a0e2f934cff60147d2 } from '@/components/admin/SystemUpdateView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -56,13 +56,13 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@/components/admin/AdminNav#default": default_2623bc737c612ce9420322f2210a7f19,
   "@/components/admin/AdminIcon#default": default_d500ae2ad98a0a33d640ae0ac1a3417c,
   "@/components/admin/AdminLogo#default": default_b80a86fce1072afc84cd6a430a965697,
   "@/components/admin/UpdateBell#default": default_520a31561c9658d12d6ed3f8882db566,
   "@/components/admin/HeaderProfilePill#default": default_266e1c7f96f06136e68ec7cd769d2781,
   "@/components/admin/AfterLogin#default": default_6a939e3ae102175ed2f525abdce61336,
   "@/components/admin/BeforeDashboard#default": default_915324d4628771dbb8d31cdc4601c33e,
-  "@/components/admin/SidebarBrand#default": default_9ba48ed93224f52f2e336aa21f9636b2,
   "@/components/admin/SystemUpdateView#default": default_4554a15f9ca7c2a0e2f934cff60147d2,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

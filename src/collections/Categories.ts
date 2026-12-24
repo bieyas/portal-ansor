@@ -3,6 +3,10 @@ import { isEditorOrAdmin } from '../access/roles'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
+  labels: {
+    singular: 'Rubrik',
+    plural: 'Rubrik & Kategori',
+  },
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'slug', 'order', 'showInNavbar'],
