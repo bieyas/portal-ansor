@@ -10,7 +10,11 @@ export const Pac: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'kodeWilayah', 'ketua', 'statusSk', 'totalRanting'],
+    listSearchableFields: ['name', 'kodeWilayah', 'ketua'],
     group: 'Organisasi & Wilayah',
+    components: {
+      beforeListTable: ['@/components/admin/shared/CollectionQuickTabs'],
+    },
   },
   access: {
     read: () => true,
@@ -20,39 +24,67 @@ export const Pac: CollectionConfig = {
   },
   fields: [
     {
-      name: 'name',
-      label: 'Nama Kecamatan (PAC)',
-      type: 'text',
-      required: true,
+      type: 'row',
+      fields: [
+        {
+          name: 'name',
+          label: 'Nama Kecamatan (PAC)',
+          type: 'text',
+          required: true,
+          admin: {
+            components: {
+              Cell: '@/components/admin/shared/RichTitleCell',
+            },
+          },
+        },
+        {
+          name: 'slug',
+          label: 'Slug URL',
+          type: 'text',
+          required: true,
+          unique: true,
+          index: true,
+          admin: {
+            components: {
+              Cell: '@/components/admin/shared/MonoBadgeCell',
+            },
+          },
+        },
+      ],
     },
     {
-      name: 'slug',
-      label: 'Slug URL',
-      type: 'text',
-      required: true,
-      unique: true,
-      index: true,
-    },
-    {
-      name: 'kodeWilayah',
-      label: 'Kode Wilayah Kemendagri',
-      type: 'text',
-      required: true,
-      unique: true,
-      admin: {
-        description: 'Format 35.17.xx (SIApps-ready)',
-      },
-    },
-    {
-      name: 'postalCode',
-      label: 'Kode Pos',
-      type: 'text',
-    },
-    {
-      name: 'totalRanting',
-      label: 'Jumlah Desa / Kelurahan',
-      type: 'number',
-      defaultValue: 0,
+      type: 'row',
+      fields: [
+        {
+          name: 'kodeWilayah',
+          label: 'Kode Wilayah',
+          type: 'text',
+          required: true,
+          unique: true,
+          admin: {
+            description: 'Format 35.17.xx (SIApps-ready)',
+            components: {
+              Cell: '@/components/admin/shared/MonoBadgeCell',
+            },
+          },
+        },
+        {
+          name: 'postalCode',
+          label: 'Kode Pos',
+          type: 'text',
+        },
+        {
+          name: 'totalRanting',
+          label: 'Jumlah Ranting',
+          type: 'number',
+          defaultValue: 0,
+          admin: {
+            components: {
+              Cell: '@/components/admin/shared/CountUnitCell',
+            },
+          },
+        },
+      ],
     },
     {
       type: 'row',
@@ -70,7 +102,7 @@ export const Pac: CollectionConfig = {
     },
     {
       name: 'statusSk',
-      label: 'Status SK Kepengurusan',
+      label: 'Status SK',
       type: 'select',
       defaultValue: 'Aktif',
       options: [
@@ -78,6 +110,25 @@ export const Pac: CollectionConfig = {
         { label: 'Masa Perpanjangan / Proses', value: 'Proses' },
         { label: 'Caretaker', value: 'Caretaker' },
       ],
+      admin: {
+        position: 'sidebar',
+        components: {
+          Cell: '@/components/admin/shared/UniversalBadgeCell',
+        },
+      },
+    },
+    {
+      name: 'jumlahKaderSiapps',
+      label: 'Jumlah Kader Terdata (SIApps)',
+      type: 'number',
+      defaultValue: 0,
+      admin: {
+        position: 'sidebar',
+        description: 'Rekap statistik berkala dari dashboard SIApps cabang (angka agregat).',
+        components: {
+          Cell: '@/components/admin/shared/CountUnitCell',
+        },
+      },
     },
     {
       name: 'alamatSekretariat',
@@ -90,15 +141,6 @@ export const Pac: CollectionConfig = {
         { name: 'whatsapp', label: 'Kontak WhatsApp (628...)', type: 'text' },
         { name: 'instagram', label: 'Instagram (@pac_...)', type: 'text' },
       ],
-    },
-    {
-      name: 'jumlahKaderSiapps',
-      label: 'Jumlah Kader Terdata (SIApps)',
-      type: 'number',
-      defaultValue: 0,
-      admin: {
-        description: 'Rekap statistik berkala dari dashboard SIApps cabang (hanya angka agregat).',
-      },
     },
   ],
 }

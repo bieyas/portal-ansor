@@ -4,7 +4,7 @@ import React from 'react'
 import './globals.css'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
-import { getCategories } from '@/lib/cms'
+import { getCategories, getSiteSettings } from '@/lib/cms'
 import { getFormattedDates, getJombangPrayerTimes } from '@/lib/prayer-times'
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -58,9 +58,10 @@ export default async function FrontendLayout({
 }: {
   children: React.ReactNode
 }) {
-  const [categories, prayerTimes] = await Promise.all([
+  const [categories, prayerTimes, settings] = await Promise.all([
     getCategories(),
     getJombangPrayerTimes(),
+    getSiteSettings(),
   ])
   const dates = getFormattedDates()
 
@@ -69,7 +70,7 @@ export default async function FrontendLayout({
       <body className="min-h-screen flex flex-col bg-white text-slate-900">
         <Header categories={categories} prayerTimes={prayerTimes} dates={dates} />
         <main className="flex-1">{children}</main>
-        <Footer categories={categories} />
+        <Footer categories={categories} settings={settings} />
       </body>
     </html>
   )

@@ -14,16 +14,18 @@ import {
   getAllPacWithRanting,
   getEvents,
   getPublishedPosts,
+  getSiteSettings,
 } from '@/lib/cms'
 import { ArticleCard } from '@/components/ArticleCard'
 
 export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
-  const [posts, events, pacList] = await Promise.all([
+  const [posts, events, pacList, settings] = await Promise.all([
     getPublishedPosts(20),
     getEvents(4),
     getAllPacWithRanting(),
+    getSiteSettings(),
   ])
 
   const heroPost = posts.find((p) => p.isHeadline) || posts[0]
@@ -261,24 +263,34 @@ export default async function HomePage() {
               Daftar KTA Digital &amp; Pendataan Kader melalui SIApps
             </h2>
             <p className="text-xs text-emerald-100/90 leading-relaxed">
-              Unduh aplikasi resmi SIApps GP Ansor, lengkapi profil dengan NIK &amp; nomor HP aktif,
-              lalu konfirmasi verifikasi ke pengurus PAC Kecamatan setempat.
+              {settings.siappsGateway.panduanSingkat}
             </p>
             <div className="pt-1 flex flex-col gap-2">
               <a
-                href="https://play.google.com/store/search?q=SIApps+GP+Ansor&c=apps"
+                href={settings.siappsGateway.playStoreUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full text-center px-4 py-2.5 rounded-xl bg-ansor-gold text-slate-950 font-extrabold text-xs hover:bg-amber-400 transition-colors"
               >
                 Unduh SIApps di Google Play
               </a>
-              <Link
-                href="/organisasi/pac"
-                className="w-full text-center px-4 py-2 rounded-xl bg-white/10 text-white font-semibold text-xs hover:bg-white/20 transition-colors"
-              >
-                Cari Kontak Verifikasi PAC Jombang
-              </Link>
+              {settings.siappsGateway.helpdeskUrl ? (
+                <a
+                  href={settings.siappsGateway.helpdeskUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full text-center px-4 py-2 rounded-xl bg-white/10 text-white font-semibold text-xs hover:bg-white/20 transition-colors"
+                >
+                  Helpdesk SIApps Jombang
+                </a>
+              ) : (
+                <Link
+                  href="/organisasi/pac"
+                  className="w-full text-center px-4 py-2 rounded-xl bg-white/10 text-white font-semibold text-xs hover:bg-white/20 transition-colors"
+                >
+                  Cari Kontak Verifikasi PAC Jombang
+                </Link>
+              )}
             </div>
           </div>
         </aside>

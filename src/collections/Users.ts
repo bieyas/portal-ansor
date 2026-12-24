@@ -11,7 +11,11 @@ export const Users: CollectionConfig = {
   admin: {
     useAsTitle: 'fullName',
     defaultColumns: ['fullName', 'email', 'role', 'pac'],
+    listSearchableFields: ['fullName', 'email', 'jabatan'],
     group: 'Administrasi',
+    components: {
+      beforeListTable: ['@/components/admin/shared/CollectionQuickTabs'],
+    },
   },
   access: {
     read: ({ req }) => {
@@ -37,10 +41,28 @@ export const Users: CollectionConfig = {
   },
   fields: [
     {
-      name: 'fullName',
-      label: 'Nama Lengkap',
-      type: 'text',
-      required: true,
+      type: 'row',
+      fields: [
+        {
+          name: 'fullName',
+          label: 'Nama Lengkap',
+          type: 'text',
+          required: true,
+          admin: {
+            components: {
+              Cell: '@/components/admin/shared/RichTitleCell',
+            },
+          },
+        },
+        {
+          name: 'jabatan',
+          label: 'Jabatan di Organisasi',
+          type: 'text',
+          admin: {
+            placeholder: 'Contoh: Tim Media PAC Diwek / Redaktur PC',
+          },
+        },
+      ],
     },
     {
       name: 'role',
@@ -58,13 +80,11 @@ export const Users: CollectionConfig = {
         { label: 'Redaktur / Editor (Media PC)', value: 'editor' },
         { label: 'Kontributor PAC / Lembaga', value: 'contributor_pac' },
       ],
-    },
-    {
-      name: 'jabatan',
-      label: 'Jabatan di Organisasi',
-      type: 'text',
       admin: {
-        placeholder: 'Contoh: Tim Media PAC Diwek / Redaktur PC',
+        position: 'sidebar',
+        components: {
+          Cell: '@/components/admin/shared/UniversalBadgeCell',
+        },
       },
     },
     {
@@ -73,7 +93,11 @@ export const Users: CollectionConfig = {
       type: 'relationship',
       relationTo: 'pac',
       admin: {
-        description: 'Wajib diisi untuk akun Kontributor PAC agar berita otomatis tertaut ke kecamatan terkait.',
+        position: 'sidebar',
+        description: 'Wajib diisi untuk Kontributor PAC agar berita otomatis tertaut ke kecamatan.',
+        components: {
+          Cell: '@/components/admin/shared/RelationChipCell',
+        },
       },
     },
     {
@@ -81,6 +105,7 @@ export const Users: CollectionConfig = {
       label: 'Nomor KTA SIApps (Opsional)',
       type: 'text',
       admin: {
+        position: 'sidebar',
         description: 'Persiapan integrasi verifikasi akun SIApps di masa mendatang.',
       },
     },

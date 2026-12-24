@@ -28,6 +28,12 @@ import { default as default_8df75d3951b96bcf9d592cbbfb47e50e } from '@/component
 import { default as default_8a04c3b91f68c9d87a4b7fa6357d8a55 } from '@/components/admin/posts/PostHighlightCell'
 import { default as default_056dafa7288216de7279e6346b3035e4 } from '@/components/admin/posts/PostViewsCell'
 import { default as default_0fad811ef33f293b49566e9e40456393 } from '@/components/admin/posts/PostsListTabs'
+import { default as default_884f24719203a6fb115ab838627e1b9f } from '@/components/admin/shared/RichTitleCell'
+import { default as default_144f3787c74e51751a7bc821317da4ec } from '@/components/admin/shared/MonoBadgeCell'
+import { default as default_2ccd5a57f49206af226d8d163314d36b } from '@/components/admin/shared/CountUnitCell'
+import { default as default_209b621cea55963cd221788f6557c861 } from '@/components/admin/shared/UniversalBadgeCell'
+import { default as default_efa5004b2029f188cb4d34c165a23263 } from '@/components/admin/shared/CollectionQuickTabs'
+import { default as default_b8033e4e763c1a480d3da115eeac1120 } from '@/components/admin/shared/RelationChipCell'
 import { default as default_2623bc737c612ce9420322f2210a7f19 } from '@/components/admin/AdminNav'
 import { default as default_d500ae2ad98a0a33d640ae0ac1a3417c } from '@/components/admin/AdminIcon'
 import { default as default_b80a86fce1072afc84cd6a430a965697 } from '@/components/admin/AdminLogo'
@@ -70,6 +76,12 @@ export const importMap = {
   "@/components/admin/posts/PostHighlightCell#default": default_8a04c3b91f68c9d87a4b7fa6357d8a55,
   "@/components/admin/posts/PostViewsCell#default": default_056dafa7288216de7279e6346b3035e4,
   "@/components/admin/posts/PostsListTabs#default": default_0fad811ef33f293b49566e9e40456393,
+  "@/components/admin/shared/RichTitleCell#default": default_884f24719203a6fb115ab838627e1b9f,
+  "@/components/admin/shared/MonoBadgeCell#default": default_144f3787c74e51751a7bc821317da4ec,
+  "@/components/admin/shared/CountUnitCell#default": default_2ccd5a57f49206af226d8d163314d36b,
+  "@/components/admin/shared/UniversalBadgeCell#default": default_209b621cea55963cd221788f6557c861,
+  "@/components/admin/shared/CollectionQuickTabs#default": default_efa5004b2029f188cb4d34c165a23263,
+  "@/components/admin/shared/RelationChipCell#default": default_b8033e4e763c1a480d3da115eeac1120,
   "@/components/admin/AdminNav#default": default_2623bc737c612ce9420322f2210a7f19,
   "@/components/admin/AdminIcon#default": default_d500ae2ad98a0a33d640ae0ac1a3417c,
   "@/components/admin/AdminLogo#default": default_b80a86fce1072afc84cd6a430a965697,

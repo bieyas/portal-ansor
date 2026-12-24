@@ -1957,3 +1957,203 @@ html[data-theme='dark'] .ansor-highlight-badge--pick {
   border-radius: 12px !important;
   box-shadow: var(--ansor-shadow-sm) !important;
 }
+
+
+/* ============================================================================
+ * 12. Penyelarasan Universal: Seluruh Koleksi, Halaman Sunting, Global & Akun
+ * ============================================================================ */
+
+/* Sel Entitas Universal (PAC, Ranting, Agenda, Dokumen, Rubrik, Pengguna) */
+.collection-list .table [class^='cell-name'] > *,
+.collection-list .table [class^='cell-fullName'] > * {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  overflow: visible !important;
+}
+
+.ansor-entity-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 220px;
+}
+
+.ansor-entity-cell__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #083b24, #15803d);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ansor-entity-cell__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ansor-entity-cell__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.ansor-entity-cell__sub {
+  font-size: 0.72rem;
+  color: var(--ansor-text-muted);
+}
+
+.ansor-mono-pill {
+  display: inline-block;
+  padding: 0.18rem 0.52rem;
+  border-radius: 6px;
+  background: var(--ansor-surface-subtle);
+  border: 1px solid var(--ansor-border);
+  color: var(--ansor-text-main);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ansor-rel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.22rem 0.58rem;
+  border-radius: 7px;
+  background: rgba(21, 128, 61, 0.1);
+  color: var(--ansor-emerald);
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ansor-count-pill {
+  display: inline-block;
+  padding: 0.2rem 0.56rem;
+  border-radius: 7px;
+  background: var(--ansor-surface-subtle);
+  border: 1px solid var(--ansor-border);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ansor-text-main);
+  white-space: nowrap;
+}
+
+/* Halaman Create / Edit Dokumen, Globals, & Account View */
+.doc-header {
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+}
+
+.doc-header__title {
+  font-family: var(--font-heading) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--ansor-text-Heading) !important;
+}
+
+/* Sticky Document Controls Bar */
+.doc-controls {
+  background: var(--ansor-header-glass) !important;
+  backdrop-filter: blur(14px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+  border-bottom: 1px solid var(--ansor-border) !important;
+}
+
+.doc-controls__divider {
+  display: none !important;
+}
+
+.doc-controls__label {
+  font-size: 0.74rem !important;
+  color: var(--ansor-text-muted) !important;
+}
+
+.doc-controls__value {
+  font-family: var(--font-heading) !important;
+  font-size: 0.78rem !important;
+  color: var(--ansor-text-main) !important;
+}
+
+/* Kartu Form Area Utama & Sidebar Kanan pada Edit View */
+@media (min-width: 1025px) {
+  .document-fields__edit {
+    background: var(--ansor-surface);
+    border: 1px solid var(--ansor-border) !important;
+    border-radius: 16px;
+    margin: 1.25rem 1rem 2rem var(--gutter-h);
+    padding: 1.65rem 1.85rem !important;
+    box-shadow: var(--ansor-shadow-sm);
+  }
+
+  .document-fields--has-sidebar .document-fields__fields > .group-field,
+  .document-fields--has-sidebar .document-fields__fields > .tabs-field {
+    margin-right: 0 !important;
+  }
+
+  .document-fields__sidebar-fields {
+    background: var(--ansor-surface);
+    border: 1px solid var(--ansor-border);
+    border-radius: 16px;
+    margin: 1.25rem var(--gutter-h) 2rem 0.25rem;
+    padding: 1.35rem 1.35rem !important;
+    box-shadow: var(--ansor-shadow-sm);
+  }
+}
+
+/* Group Field, Array Field, & Collapsible Cards (Globals & Struktur PC) */
+.group-field__wrap,
+.array-field__draggable-rows > div,
+.collapsible {
+  background: var(--ansor-surface-subtle) !important;
+  border: 1px solid var(--ansor-border) !important;
+  border-radius: 14px !important;
+  padding: 1.15rem 1.25rem !important;
+}
+
+.group-field__title,
+.array-field__header h3 {
+  font-family: var(--font-heading) !important;
+  font-weight: 800 !important;
+  color: var(--ansor-text-Heading) !important;
+  letter-spacing: -0.015em !important;
+}
+
+/* Area Upload Media / File Dokumen */
+.upload__dropzone,
+.file-field__upload {
+  background: var(--ansor-surface-subtle) !important;
+  border: 1.5px dashed var(--ansor-border-strong) !important;
+  border-radius: 14px !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease !important;
+}
+
+.upload__dropzone:hover,
+.file-field__upload:hover {
+  border-color: var(--ansor-primary) !important;
+  background: var(--ansor-surface-hover) !important;
+}
+
+.field-description {
+  font-size: 0.75rem !important;
+  color: var(--ansor-text-muted) !important;
+  margin-top: 0.3rem !important;
+}

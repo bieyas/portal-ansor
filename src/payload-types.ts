@@ -178,6 +178,9 @@ export interface Post {
   tags?: (number | Tag)[] | null;
   status: 'draft' | 'pending_review' | 'published';
   publishedAt?: string | null;
+  /**
+   * Centang untuk menampilkan artikel ini di Hero Headline utama beranda.
+   */
   isHeadline?: boolean | null;
   isEditorsPick?: boolean | null;
   views?: number | null;
@@ -243,6 +246,9 @@ export interface Category {
   slug: string;
   description?: string | null;
   order?: number | null;
+  /**
+   * Centang agar rubrik ini muncul pada bar navigasi utama portal.
+   */
   showInNavbar?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -266,13 +272,13 @@ export interface Pac {
   kasatkoryon?: string | null;
   ketuaMdsra?: string | null;
   statusSk?: ('Aktif' | 'Proses' | 'Caretaker') | null;
+  /**
+   * Rekap statistik berkala dari dashboard SIApps cabang (angka agregat).
+   */
+  jumlahKaderSiapps?: number | null;
   alamatSekretariat?: string | null;
   whatsapp?: string | null;
   instagram?: string | null;
-  /**
-   * Rekap statistik berkala dari dashboard SIApps cabang (hanya angka agregat).
-   */
-  jumlahKaderSiapps?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -294,10 +300,10 @@ export interface Tag {
 export interface User {
   id: number;
   fullName: string;
-  role: 'super_admin' | 'editor' | 'contributor_pac';
   jabatan?: string | null;
+  role: 'super_admin' | 'editor' | 'contributor_pac';
   /**
-   * Wajib diisi untuk akun Kontributor PAC agar berita otomatis tertaut ke kecamatan terkait.
+   * Wajib diisi untuk Kontributor PAC agar berita otomatis tertaut ke kecamatan.
    */
   pac?: (number | null) | Pac;
   /**
@@ -332,9 +338,9 @@ export interface Ranting {
   id: number;
   name: string;
   kodeWilayah: string;
-  tipe: 'DESA' | 'KELURAHAN';
   pac: number | Pac;
   ketua?: string | null;
+  tipe: 'DESA' | 'KELURAHAN';
   statusSk?: ('Aktif' | 'Proses' | 'Belum') | null;
   updatedAt: string;
   createdAt: string;
@@ -346,14 +352,14 @@ export interface Ranting {
 export interface Event {
   id: number;
   title: string;
-  jenis: 'PKD' | 'PKL' | 'Diklatsar' | 'Rutinan MDSRA' | 'Umum';
   tanggalMulai: string;
   tanggalSelesai?: string | null;
   lokasi: string;
   penyelenggara?: string | null;
-  pac?: (number | null) | Pac;
   deskripsi?: string | null;
   linkPendaftaran?: string | null;
+  jenis: 'PKD' | 'PKL' | 'Diklatsar' | 'Rutinan MDSRA' | 'Umum';
+  pac?: (number | null) | Pac;
   updatedAt: string;
   createdAt: string;
 }
@@ -364,11 +370,11 @@ export interface Event {
 export interface Document {
   id: number;
   title: string;
-  kategori: 'AD/ART' | 'PO & Regulasi' | 'Logo & Atribut' | 'Materi Kaderisasi';
-  tahun?: number | null;
   deskripsi?: string | null;
   file?: (number | null) | Media;
   externalUrl?: string | null;
+  kategori: 'AD/ART' | 'PO & Regulasi' | 'Logo & Atribut' | 'Materi Kaderisasi';
+  tahun?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -591,10 +597,10 @@ export interface PacSelect<T extends boolean = true> {
   kasatkoryon?: T;
   ketuaMdsra?: T;
   statusSk?: T;
+  jumlahKaderSiapps?: T;
   alamatSekretariat?: T;
   whatsapp?: T;
   instagram?: T;
-  jumlahKaderSiapps?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -605,9 +611,9 @@ export interface PacSelect<T extends boolean = true> {
 export interface RantingSelect<T extends boolean = true> {
   name?: T;
   kodeWilayah?: T;
-  tipe?: T;
   pac?: T;
   ketua?: T;
+  tipe?: T;
   statusSk?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -618,14 +624,14 @@ export interface RantingSelect<T extends boolean = true> {
  */
 export interface EventsSelect<T extends boolean = true> {
   title?: T;
-  jenis?: T;
   tanggalMulai?: T;
   tanggalSelesai?: T;
   lokasi?: T;
   penyelenggara?: T;
-  pac?: T;
   deskripsi?: T;
   linkPendaftaran?: T;
+  jenis?: T;
+  pac?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -635,11 +641,11 @@ export interface EventsSelect<T extends boolean = true> {
  */
 export interface DocumentsSelect<T extends boolean = true> {
   title?: T;
-  kategori?: T;
-  tahun?: T;
   deskripsi?: T;
   file?: T;
   externalUrl?: T;
+  kategori?: T;
+  tahun?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -649,8 +655,8 @@ export interface DocumentsSelect<T extends boolean = true> {
  */
 export interface UsersSelect<T extends boolean = true> {
   fullName?: T;
-  role?: T;
   jabatan?: T;
+  role?: T;
   pac?: T;
   nomorKta?: T;
   updatedAt?: T;

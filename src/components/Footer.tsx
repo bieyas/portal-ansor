@@ -1,7 +1,21 @@
 import Link from 'next/link'
 import type { PortalCategory } from '@/lib/sample-data'
+import type { PortalSiteSettings } from '@/lib/cms'
 
-export function Footer({ categories }: { categories: PortalCategory[] }) {
+export function Footer({
+  categories,
+  settings,
+}: {
+  categories: PortalCategory[]
+  settings: PortalSiteSettings
+}) {
+  const socials = [
+    settings.socialLinks.instagram && { label: 'Instagram', url: settings.socialLinks.instagram },
+    settings.socialLinks.facebook && { label: 'Facebook', url: settings.socialLinks.facebook },
+    settings.socialLinks.youtube && { label: 'YouTube', url: settings.socialLinks.youtube },
+    settings.socialLinks.tiktok && { label: 'TikTok', url: settings.socialLinks.tiktok },
+  ].filter(Boolean) as Array<{ label: string; url: string }>
+
   return (
     <footer className="bg-ansor-forest text-emerald-100 mt-16 border-t-4 border-ansor-gold">
       <div className="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -18,8 +32,8 @@ export function Footer({ categories }: { categories: PortalCategory[] }) {
               />
             </div>
             <div>
-              <div className="text-lg font-extrabold text-white tracking-tight">
-                PC GP ANSOR KABUPATEN JOMBANG
+              <div className="text-lg font-extrabold text-white tracking-tight uppercase">
+                {settings.siteName}
               </div>
               <div className="text-xs text-emerald-300">
                 Pimpinan Cabang Gerakan Pemuda Ansor — Kota Santri Jombang
@@ -27,16 +41,32 @@ export function Footer({ categories }: { categories: PortalCategory[] }) {
             </div>
           </div>
           <p className="text-sm text-emerald-100/80 leading-relaxed max-w-lg">
-            Portal informasi resmi, media dakwah Islam Ahlussunnah wal Jamaah An-Nahdliyah, serta
-            pusat direktori 21 Pimpinan Anak Cabang (PAC) dan 306 Pimpinan Ranting se-Kabupaten
-            Jombang.
+            {settings.tagline}
           </p>
-          <p className="text-xs text-emerald-200/75">
-            Sekretariat: Gedung PCNU / PC GP Ansor Kabupaten Jombang, Jawa Timur · Email:{' '}
-            <a href="mailto:redaksi@ansorjombang.org" className="underline hover:text-white">
-              redaksi@ansorjombang.org
+          <p className="text-xs text-emerald-200/75 leading-relaxed">
+            Sekretariat: {settings.alamatSekretariat} · Email:{' '}
+            <a
+              href={`mailto:${settings.emailRedaksi}`}
+              className="underline hover:text-white"
+            >
+              {settings.emailRedaksi}
             </a>
           </p>
+          {socials.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors"
+                >
+                  {s.label}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
 
         <div>
@@ -83,6 +113,11 @@ export function Footer({ categories }: { categories: PortalCategory[] }) {
               </Link>
             </li>
             <li>
+              <Link href="/feed.xml" className="text-emerald-100/80 hover:text-white">
+                RSS Feed Berita
+              </Link>
+            </li>
+            <li>
               <Link href="/admin" className="text-amber-300 hover:text-amber-200 font-medium">
                 Portal Redaksi &amp; Kontributor PAC
               </Link>
@@ -94,7 +129,7 @@ export function Footer({ categories }: { categories: PortalCategory[] }) {
       <div className="border-t border-emerald-800/80">
         <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-emerald-200/70">
           <span>
-            © {new Date().getFullYear()} PC GP Ansor Kabupaten Jombang. Seluruh hak cipta dilindungi.
+            © {new Date().getFullYear()} {settings.siteName}. Seluruh hak cipta dilindungi.
           </span>
           <span>Dikelola oleh Tim Media &amp; Siber PC GP Ansor Jombang</span>
         </div>

@@ -267,3 +267,122 @@ export function formatTanggalId(iso: string): string {
     return iso
   }
 }
+
+
+export interface PortalSiteSettings {
+  siteName: string
+  tagline: string
+  alamatSekretariat: string
+  emailRedaksi: string
+  whatsappRedaksi?: string
+  socialLinks: {
+    instagram?: string
+    facebook?: string
+    youtube?: string
+    tiktok?: string
+  }
+  siappsGateway: {
+    playStoreUrl: string
+    helpdeskUrl?: string
+    panduanSingkat: string
+  }
+}
+
+export interface PortalOrgProfile {
+  masaKhidmat: string
+  sejarah: string
+  visi: string
+  misi: string[]
+  pengurusHarian: Array<{ jabatan: string; nama: string }>
+  lembaga: Array<{ namaLembaga: string; pimpinan?: string; deskripsi?: string }>
+}
+
+const DEFAULT_SITE_SETTINGS: PortalSiteSettings = {
+  siteName: 'PC GP Ansor Kabupaten Jombang',
+  tagline:
+    'Portal Berita, Khazanah Aswaja, dan Informasi Organisasi Pemuda Nahdlatul Ulama Jombang',
+  alamatSekretariat: 'Gedung PCNU / Sekretariat PC GP Ansor Kabupaten Jombang, Jawa Timur',
+  emailRedaksi: 'redaksi@ansorjombang.org',
+  socialLinks: {},
+  siappsGateway: {
+    playStoreUrl: 'https://play.google.com/store/search?q=SIApps+GP+Ansor&c=apps',
+    panduanSingkat:
+      'Unduh aplikasi SIApps, daftar dengan NIK & nomor HP aktif, pilih menu Gabung Ansor, lalu konfirmasi verifikasi ke pengurus PAC setempat.',
+  },
+}
+
+const DEFAULT_ORG_PROFILE: PortalOrgProfile = {
+  masaKhidmat: '2026–2030',
+  sejarah:
+    'Gerakan Pemuda Ansor (GP Ansor) adalah badan otonom Nahdlatul Ulama yang berdiri sejak 24 April 1934 (10 Muharram 1353 H). Di Kabupaten Jombang sebagai Kota Santri dan tanah kelahiran Nahdlatul Ulama, PC GP Ansor Jombang menggerakkan pengkaderan pemuda Islam Ahlussunnah wal Jamaah An-Nahdliyah secara terstruktur dari tingkat cabang, 21 PAC Kecamatan, hingga 306 Pimpinan Ranting di desa dan kelurahan.',
+  visi: 'Mewujudkan kader muda Nahdlatul Ulama Jombang yang militan, berilmu, mandiri secara ekonomi, serta menjadi garda terdepan menjaga akidah Ahlussunnah wal Jamaah An-Nahdliyah dan keutuhan NKRI.',
+  misi: [
+    'Penguatan kaderisasi berjenjang (PKD, PKL, Diklatsar, Susbalan) di seluruh kecamatan.',
+    'Revitalisasi tradisi keislaman Ahlussunnah wal Jamaah melalui MDS Rijalul Ansor.',
+    'Pemberdayaan ekonomi kader dan transformasi digital tata kelola organisasi.',
+  ],
+  pengurusHarian: [],
+  lembaga: [],
+}
+
+export async function getSiteSettings(): Promise<PortalSiteSettings> {
+  const payload = await tryGetPayload()
+  if (!payload) return DEFAULT_SITE_SETTINGS
+
+  try {
+    const doc = await payload.findGlobal({ slug: 'site-settings' })
+    return {
+      siteName: doc.siteName || DEFAULT_SITE_SETTINGS.siteName,
+      tagline: doc.tagline || DEFAULT_SITE_SETTINGS.tagline,
+      alamatSekretariat: doc.alamatSekretariat || DEFAULT_SITE_SETTINGS.alamatSekretariat,
+      emailRedaksi: doc.emailRedaksi || DEFAULT_SITE_SETTINGS.emailRedaksi,
+      whatsappRedaksi: doc.whatsappRedaksi || undefined,
+      socialLinks: {
+        instagram: doc.socialLinks?.instagram || undefined,
+        facebook: doc.socialLinks?.facebook || undefined,
+        youtube: doc.socialLinks?.youtube || undefined,
+        tiktok: doc.socialLinks?.tiktok || undefined,
+      },
+      siappsGateway: {
+        playStoreUrl:
+          doc.siappsGateway?.playStoreUrl || DEFAULT_SITE_SETTINGS.siappsGateway.playStoreUrl,
+        helpdeskUrl: doc.siappsGateway?.helpdeskUrl || undefined,
+        panduanSingkat:
+          doc.siappsGateway?.panduanSingkat || DEFAULT_SITE_SETTINGS.siappsGateway.panduanSingkat,
+      },
+    }
+  } catch {
+    return DEFAULT_SITE_SETTINGS
+  }
+}
+
+export async function getOrganizationProfile(): Promise<PortalOrgProfile> {
+  const payload = await tryGetPayload()
+  if (!payload) return DEFAULT_ORG_PROFILE
+
+  try {
+    const doc = await payload.findGlobal({ slug: 'organization-profile' })
+    const misiList = Array.isArray(doc.misi)
+      ? doc.misi.map((m) => m.poin).filter(Boolean)
+      : []
+
+    return {
+      masaKhidmat: doc.masaKhidmat || DEFAULT_ORG_PROFILE.masaKhidmat,
+      sejarah: doc.sejarah || DEFAULT_ORG_PROFILE.sejarah,
+      visi: doc.visi || DEFAULT_ORG_PROFILE.visi,
+      misi: misiList.length > 0 ? misiList : DEFAULT_ORG_PROFILE.misi,
+      pengurusHarian: Array.isArray(doc.pengurusHarian)
+        ? doc.pengurusHarian.map((p) => ({ jabatan: p.jabatan, nama: p.nama }))
+        : [],
+      lembaga: Array.isArray(doc.lembaga)
+        ? doc.lembaga.map((l) => ({
+            namaLembaga: l.namaLembaga,
+            pimpinan: l.pimpinan || undefined,
+            deskripsi: l.deskripsi || undefined,
+          }))
+        : [],
+    }
+  } catch {
+    return DEFAULT_ORG_PROFILE
+  }
+}

@@ -10,7 +10,11 @@ export const Events: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'jenis', 'tanggalMulai', 'lokasi'],
+    listSearchableFields: ['title', 'lokasi', 'penyelenggara'],
     group: 'Organisasi & Wilayah',
+    components: {
+      beforeListTable: ['@/components/admin/shared/CollectionQuickTabs'],
+    },
   },
   access: {
     read: () => true,
@@ -24,6 +28,69 @@ export const Events: CollectionConfig = {
       label: 'Nama Kegiatan',
       type: 'text',
       required: true,
+      admin: {
+        components: {
+          Cell: '@/components/admin/shared/RichTitleCell',
+        },
+      },
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'tanggalMulai',
+          label: 'Tanggal Mulai',
+          type: 'date',
+          required: true,
+          admin: {
+            date: { pickerAppearance: 'dayAndTime' },
+            components: {
+              Cell: '@/components/admin/posts/PostDateCell',
+            },
+          },
+        },
+        {
+          name: 'tanggalSelesai',
+          label: 'Tanggal Selesai',
+          type: 'date',
+          admin: {
+            date: { pickerAppearance: 'dayAndTime' },
+            components: {
+              Cell: '@/components/admin/posts/PostDateCell',
+            },
+          },
+        },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'lokasi',
+          label: 'Lokasi Kegiatan',
+          type: 'text',
+          required: true,
+        },
+        {
+          name: 'penyelenggara',
+          label: 'Penyelenggara',
+          type: 'text',
+          defaultValue: 'PC GP Ansor Kabupaten Jombang',
+        },
+      ],
+    },
+    {
+      name: 'deskripsi',
+      label: 'Deskripsi Singkat',
+      type: 'textarea',
+    },
+    {
+      name: 'linkPendaftaran',
+      label: 'Tautan Pendaftaran / Info (Opsional)',
+      type: 'text',
+      admin: {
+        placeholder: 'https://... atau link SIApps / WhatsApp',
+      },
     },
     {
       name: 'jenis',
@@ -38,54 +105,23 @@ export const Events: CollectionConfig = {
         { label: 'Rutinan MDS Rijalul Ansor', value: 'Rutinan MDSRA' },
         { label: 'Rapat / Pelantikan / Umum', value: 'Umum' },
       ],
-    },
-    {
-      type: 'row',
-      fields: [
-        {
-          name: 'tanggalMulai',
-          label: 'Tanggal Mulai',
-          type: 'date',
-          required: true,
-          admin: { date: { pickerAppearance: 'dayAndTime' } },
+      admin: {
+        position: 'sidebar',
+        components: {
+          Cell: '@/components/admin/shared/UniversalBadgeCell',
         },
-        {
-          name: 'tanggalSelesai',
-          label: 'Tanggal Selesai',
-          type: 'date',
-          admin: { date: { pickerAppearance: 'dayAndTime' } },
-        },
-      ],
-    },
-    {
-      name: 'lokasi',
-      label: 'Lokasi Kegiatan',
-      type: 'text',
-      required: true,
-    },
-    {
-      name: 'penyelenggara',
-      label: 'Penyelenggara',
-      type: 'text',
-      defaultValue: 'PC GP Ansor Kabupaten Jombang',
+      },
     },
     {
       name: 'pac',
       label: 'PAC Penyelenggara (Opsional)',
       type: 'relationship',
       relationTo: 'pac',
-    },
-    {
-      name: 'deskripsi',
-      label: 'Deskripsi Singkat',
-      type: 'textarea',
-    },
-    {
-      name: 'linkPendaftaran',
-      label: 'Tautan Pendaftaran / Info (Opsional)',
-      type: 'text',
       admin: {
-        placeholder: 'https://... atau link SIApps / WhatsApp',
+        position: 'sidebar',
+        components: {
+          Cell: '@/components/admin/shared/RelationChipCell',
+        },
       },
     },
   ],

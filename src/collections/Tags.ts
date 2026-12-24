@@ -9,6 +9,8 @@ export const Tags: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'name',
+    defaultColumns: ['name', 'slug'],
+    listSearchableFields: ['name', 'slug'],
     group: 'Konten & Media',
   },
   access: {
@@ -19,18 +21,33 @@ export const Tags: CollectionConfig = {
   },
   fields: [
     {
-      name: 'name',
-      label: 'Nama Tag',
-      type: 'text',
-      required: true,
-    },
-    {
-      name: 'slug',
-      label: 'Slug Tag',
-      type: 'text',
-      required: true,
-      unique: true,
-      index: true,
+      type: 'row',
+      fields: [
+        {
+          name: 'name',
+          label: 'Nama Tag',
+          type: 'text',
+          required: true,
+          admin: {
+            components: {
+              Cell: '@/components/admin/shared/RichTitleCell',
+            },
+          },
+        },
+        {
+          name: 'slug',
+          label: 'Slug Tag',
+          type: 'text',
+          required: true,
+          unique: true,
+          index: true,
+          admin: {
+            components: {
+              Cell: '@/components/admin/shared/MonoBadgeCell',
+            },
+          },
+        },
+      ],
     },
   ],
 }

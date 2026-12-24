@@ -10,6 +10,7 @@ export const Categories: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'slug', 'order', 'showInNavbar'],
+    listSearchableFields: ['name', 'slug', 'description'],
     group: 'Konten & Media',
   },
   access: {
@@ -20,18 +21,33 @@ export const Categories: CollectionConfig = {
   },
   fields: [
     {
-      name: 'name',
-      label: 'Nama Rubrik',
-      type: 'text',
-      required: true,
-    },
-    {
-      name: 'slug',
-      label: 'Slug URL',
-      type: 'text',
-      required: true,
-      unique: true,
-      index: true,
+      type: 'row',
+      fields: [
+        {
+          name: 'name',
+          label: 'Nama Rubrik',
+          type: 'text',
+          required: true,
+          admin: {
+            components: {
+              Cell: '@/components/admin/shared/RichTitleCell',
+            },
+          },
+        },
+        {
+          name: 'slug',
+          label: 'Slug URL',
+          type: 'text',
+          required: true,
+          unique: true,
+          index: true,
+          admin: {
+            components: {
+              Cell: '@/components/admin/shared/MonoBadgeCell',
+            },
+          },
+        },
+      ],
     },
     {
       name: 'description',
@@ -43,12 +59,25 @@ export const Categories: CollectionConfig = {
       label: 'Urutan Tampil',
       type: 'number',
       defaultValue: 10,
+      admin: {
+        position: 'sidebar',
+        components: {
+          Cell: '@/components/admin/shared/CountUnitCell',
+        },
+      },
     },
     {
       name: 'showInNavbar',
-      label: 'Tampilkan di Menu Utama',
+      label: 'Status Menu Navigasi',
       type: 'checkbox',
       defaultValue: true,
+      admin: {
+        position: 'sidebar',
+        description: 'Centang agar rubrik ini muncul pada bar navigasi utama portal.',
+        components: {
+          Cell: '@/components/admin/shared/UniversalBadgeCell',
+        },
+      },
     },
   ],
 }

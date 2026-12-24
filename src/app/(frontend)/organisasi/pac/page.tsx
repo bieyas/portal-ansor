@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getAllPacWithRanting } from '@/lib/cms'
 import { PacDirectoryClient } from '@/components/PacDirectoryClient'
+import { PageHero } from '@/components/PageHero'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,19 +15,16 @@ export default async function PacDirectoryPage() {
   const pacList = await getAllPacWithRanting()
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 space-y-6">
-      <div className="border-b-2 border-ansor-primary pb-4">
-        <span className="text-xs font-bold uppercase tracking-wider text-ansor-emerald">
-          Struktur Wilayah Organisasi
-        </span>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-ansor-forest mt-1">
-          Direktori 21 PAC &amp; 306 Ranting Kabupaten Jombang
-        </h1>
-        <p className="text-sm text-slate-600 mt-1.5 max-w-3xl">
-          Data lengkap Pimpinan Anak Cabang (tingkat kecamatan) dan Pimpinan Ranting (302 Desa &amp; 4
-          Kelurahan) di bawah koordinasi PC GP Ansor Kabupaten Jombang.
-        </p>
-      </div>
+    <div className="max-w-7xl mx-auto px-4 py-6 sm:py-8 space-y-8">
+      <PageHero
+        eyebrow="Struktur Wilayah Organisasi"
+        title="Direktori 21 PAC & 306 Ranting Kabupaten Jombang"
+        description="Basis data lengkap Pimpinan Anak Cabang (tingkat kecamatan) dan Pimpinan Ranting (302 Desa & 4 Kelurahan) di bawah koordinasi PC GP Ansor Kabupaten Jombang."
+        breadcrumbs={[
+          { label: 'Organisasi', href: '/organisasi/profil' },
+          { label: 'Direktori 21 PAC & Ranting' },
+        ]}
+      />
 
       <PacDirectoryClient pacList={pacList} />
     </div>

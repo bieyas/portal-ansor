@@ -9,8 +9,12 @@ export const Ranting: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'name',
-    defaultColumns: ['name', 'tipe', 'pac', 'statusSk'],
+    defaultColumns: ['name', 'kodeWilayah', 'tipe', 'pac', 'statusSk'],
+    listSearchableFields: ['name', 'kodeWilayah', 'ketua'],
     group: 'Organisasi & Wilayah',
+    components: {
+      beforeListTable: ['@/components/admin/shared/CollectionQuickTabs'],
+    },
   },
   access: {
     read: () => true,
@@ -20,17 +24,55 @@ export const Ranting: CollectionConfig = {
   },
   fields: [
     {
-      name: 'name',
-      label: 'Nama Desa / Kelurahan',
-      type: 'text',
-      required: true,
+      type: 'row',
+      fields: [
+        {
+          name: 'name',
+          label: 'Nama Desa / Kelurahan',
+          type: 'text',
+          required: true,
+          admin: {
+            components: {
+              Cell: '@/components/admin/shared/RichTitleCell',
+            },
+          },
+        },
+        {
+          name: 'kodeWilayah',
+          label: 'Kode Wilayah',
+          type: 'text',
+          required: true,
+          unique: true,
+          admin: {
+            components: {
+              Cell: '@/components/admin/shared/MonoBadgeCell',
+            },
+          },
+        },
+      ],
     },
     {
-      name: 'kodeWilayah',
-      label: 'Kode Wilayah Kemendagri',
-      type: 'text',
-      required: true,
-      unique: true,
+      type: 'row',
+      fields: [
+        {
+          name: 'pac',
+          label: 'PAC Kecamatan',
+          type: 'relationship',
+          relationTo: 'pac',
+          required: true,
+          index: true,
+          admin: {
+            components: {
+              Cell: '@/components/admin/shared/RelationChipCell',
+            },
+          },
+        },
+        {
+          name: 'ketua',
+          label: 'Ketua Pimpinan Ranting',
+          type: 'text',
+        },
+      ],
     },
     {
       name: 'tipe',
@@ -42,19 +84,12 @@ export const Ranting: CollectionConfig = {
         { label: 'Desa', value: 'DESA' },
         { label: 'Kelurahan', value: 'KELURAHAN' },
       ],
-    },
-    {
-      name: 'pac',
-      label: 'PAC Kecamatan',
-      type: 'relationship',
-      relationTo: 'pac',
-      required: true,
-      index: true,
-    },
-    {
-      name: 'ketua',
-      label: 'Ketua Pimpinan Ranting',
-      type: 'text',
+      admin: {
+        position: 'sidebar',
+        components: {
+          Cell: '@/components/admin/shared/UniversalBadgeCell',
+        },
+      },
     },
     {
       name: 'statusSk',
@@ -66,6 +101,12 @@ export const Ranting: CollectionConfig = {
         { label: 'Proses', value: 'Proses' },
         { label: 'Belum Terbentuk', value: 'Belum' },
       ],
+      admin: {
+        position: 'sidebar',
+        components: {
+          Cell: '@/components/admin/shared/UniversalBadgeCell',
+        },
+      },
     },
   ],
 }
