@@ -6,6 +6,7 @@ import { formatTanggalId, getPostBySlug, getPublishedPosts } from '@/lib/cms'
 import { RichTextRenderer } from '@/components/RichTextRenderer'
 import { ShareButtons } from '@/components/ShareButtons'
 import { ArticleCard } from '@/components/ArticleCard'
+import { ViewCounter } from '@/components/ViewCounter'
 
 export const dynamic = 'force-dynamic'
 
@@ -64,6 +65,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-6 sm:py-8">
+      <ViewCounter slug={post.slug} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
