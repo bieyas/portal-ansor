@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { Search, MapPin, Building2, ChevronRight } from 'lucide-react'
+import { Search, MapPin, Building2 } from 'lucide-react'
 import type { PortalPac } from '@/lib/sample-data'
 
 export function PacDirectoryClient({ pacList }: { pacList: PortalPac[] }) {
@@ -78,17 +78,28 @@ export function PacDirectoryClient({ pacList }: { pacList: PortalPac[] }) {
         {filteredPac.map((pac) => (
           <div
             key={pac.slug}
-            className="rounded-xl border border-slate-200 bg-white p-5 hover:border-ansor-primary/50 hover:shadow-sm transition-all flex flex-col justify-between gap-4"
+            className="rounded-xl border border-slate-200 bg-white p-5 hover:border-ansor-primary/50 hover:shadow-sm transition-all flex flex-col gap-3"
           >
             <div>
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <span className="text-[11px] font-mono text-slate-500">{pac.kodeWilayah}</span>
                   <h2 className="text-lg font-extrabold text-ansor-forest">
-                    PAC GP Ansor {pac.name}
+                    <Link
+                      href={`/organisasi/pac/${pac.slug}`}
+                      className="hover:text-ansor-emerald hover:underline decoration-2 underline-offset-4 transition-colors"
+                    >
+                      PAC GP Ansor {pac.name}
+                    </Link>
                   </h2>
                 </div>
-                <span className="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-50 text-ansor-emerald border border-emerald-200">
+                <span
+                  className={`px-2.5 py-0.5 text-[11px] font-bold rounded-full border shrink-0 ${
+                    pac.statusSk === 'Aktif'
+                      ? 'bg-emerald-50 text-ansor-emerald border-emerald-200'
+                      : 'bg-amber-50 text-amber-700 border-amber-200'
+                  }`}
+                >
                   {pac.statusSk}
                 </span>
               </div>
@@ -123,14 +134,6 @@ export function PacDirectoryClient({ pacList }: { pacList: PortalPac[] }) {
                 )}
               </div>
             </div>
-
-            <Link
-              href={`/organisasi/pac/${pac.slug}`}
-              className="inline-flex items-center justify-between text-xs font-bold text-ansor-primary hover:text-ansor-forest pt-3 border-t border-slate-100"
-            >
-              <span>Lihat Profil PAC &amp; Daftar Ranting</span>
-              <ChevronRight className="w-4 h-4" />
-            </Link>
           </div>
         ))}
       </div>
