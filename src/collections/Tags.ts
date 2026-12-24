@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { isAuthenticated, isEditorOrAdmin } from '../access/roles'
+import { canManageCategories, isAuthenticated } from '../access/roles'
 
 export const Tags: CollectionConfig = {
   slug: 'tags',
@@ -16,8 +16,8 @@ export const Tags: CollectionConfig = {
   access: {
     read: () => true,
     create: isAuthenticated,
-    update: isEditorOrAdmin,
-    delete: isEditorOrAdmin,
+    update: canManageCategories,
+    delete: canManageCategories,
   },
   fields: [
     {

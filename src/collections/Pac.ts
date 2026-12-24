@@ -1,5 +1,10 @@
 import type { CollectionConfig } from 'payload'
-import { isEditorOrAdmin, isSuperAdmin } from '../access/roles'
+import {
+  canReadSensitiveField,
+  isAdminPCOrSuper,
+  isSuperAdmin,
+  updatePacAccess,
+} from '../access/roles'
 
 export const Pac: CollectionConfig = {
   slug: 'pac',
@@ -18,8 +23,8 @@ export const Pac: CollectionConfig = {
   },
   access: {
     read: () => true,
-    create: isSuperAdmin,
-    update: isEditorOrAdmin,
+    create: isAdminPCOrSuper,
+    update: updatePacAccess,
     delete: isSuperAdmin,
   },
   fields: [
@@ -118,6 +123,30 @@ export const Pac: CollectionConfig = {
       },
     },
     {
+      name: 'nomorSk',
+      label: 'Nomor SK Kepengurusan',
+      type: 'text',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'skStartDate',
+      label: 'Tanggal Mulai SK',
+      type: 'date',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'skEndDate',
+      label: 'Masa Berlaku SK s.d.',
+      type: 'date',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
       name: 'jumlahKaderSiapps',
       label: 'Jumlah Kader Terdata (SIApps)',
       type: 'number',
@@ -138,7 +167,15 @@ export const Pac: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'whatsapp', label: 'Kontak WhatsApp (628...)', type: 'text' },
+        {
+          name: 'whatsapp',
+          label: 'Kontak WhatsApp Pimpinan (Internal)',
+          type: 'text',
+          access: { read: canReadSensitiveField },
+          admin: {
+            description: 'Tersimpan privat; di portal publik tampil sebagai "Terdata di organisasi".',
+          },
+        },
         { name: 'instagram', label: 'Instagram (@pac_...)', type: 'text' },
       ],
     },

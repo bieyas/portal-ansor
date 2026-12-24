@@ -173,7 +173,9 @@ export async function getAllPacWithRanting(): Promise<PortalPac[]> {
           name: r.name,
           tipe: r.tipe as 'DESA' | 'KELURAHAN',
           ketua: r.ketua || undefined,
+          sekretaris: r.sekretaris || undefined,
           statusSk: r.statusSk || 'Aktif',
+          hasSk: Boolean(r.nomorSk),
         }))
 
       return {
@@ -188,8 +190,10 @@ export async function getAllPacWithRanting(): Promise<PortalPac[]> {
         kasatkoryon: p.kasatkoryon || undefined,
         ketuaMdsra: p.ketuaMdsra || undefined,
         statusSk: p.statusSk || 'Aktif',
+        nomorSk: p.nomorSk || undefined,
+        skEndDate: p.skEndDate || undefined,
         alamatSekretariat: p.alamatSekretariat || undefined,
-        whatsapp: p.whatsapp || undefined,
+        hasContact: Boolean(p.whatsapp),
         instagram: p.instagram || undefined,
         jumlahKaderSiapps: p.jumlahKaderSiapps || 0,
         rantingList: children,

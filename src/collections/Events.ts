@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { isAuthenticated, isEditorOrAdmin } from '../access/roles'
+import { extractId, getEffectiveScope, getRoleUser, manageEventsAccess } from '../access/roles'
 
 export const Events: CollectionConfig = {
   slug: 'events',
@@ -18,9 +18,30 @@ export const Events: CollectionConfig = {
   },
   access: {
     read: () => true,
-    create: isAuthenticated,
-    update: isEditorOrAdmin,
-    delete: isEditorOrAdmin,
+    create: manageEventsAccess,
+    update: manageEventsAccess,
+    delete: manageEventsAccess,
+  },
+  hooks: {
+    beforeChange: [
+      async ({ data, req }) => {
+        const nextData = { ...data }
+        const user = getRoleUser(req)
+        const scope = getEffectiveScope(user)
+        if (user && user.role === 'admin' && !user.customPermissions?.canManageEventsGlobal) {
+          const pacId = extractId(user.pac)
+          const rantingId = extractId(user.ranting)
+          if (scope === 'pac' && pacId) {
+            nextData.pac = pacId
+          }
+          if (scope === 'pr' && rantingId) {
+            if (pacId) nextData.pac = pacId
+            nextData.ranting = rantingId
+          }
+        }
+        return nextData
+      },
+    ],
   },
   fields: [
     {
@@ -117,6 +138,23 @@ export const Events: CollectionConfig = {
       label: 'PAC Penyelenggara (Opsional)',
       type: 'relationship',
       relationTo: 'pac',
+      admin: {
+        position: 'sidebar',
+        components: {
+          Cell: '@/components/admin/shared/RelationChipCell',
+        },
+      },
+    },
+    {
+      name: 'ranting',
+      label: 'PR / Ranting Penyelenggara (Opsional)',
+      type: 'relationship',
+      relationTo: 'ranting',
+      filterOptions: ({ data }) => {
+        const pacId = extractId(data?.pac)
+        if (!pacId) return true
+        return { pac: { equals: pacId } }
+      },
       admin: {
         position: 'sidebar',
         components: {

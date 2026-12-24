@@ -34,9 +34,18 @@ const BADGE_DICT: Record<string, BadgeStyle> = {
   'Materi Kaderisasi': { label: 'Materi Kaderisasi', cls: 'ansor-cat-chip--blue' },
 
   // Role Pengguna
-  super_admin: { label: 'Super Admin', cls: 'ansor-cat-chip--amber' },
-  editor: { label: 'Redaktur PC', cls: 'ansor-cat-chip--emerald' },
-  contributor_pac: { label: 'Kontributor PAC', cls: 'ansor-cat-chip--teal' },
+  super_admin: { label: 'Superadmin', cls: 'ansor-cat-chip--amber' },
+  admin: { label: 'Admin', cls: 'ansor-cat-chip--forest' },
+  redaktur: { label: 'Redaktur', cls: 'ansor-cat-chip--emerald' },
+  kontributor: { label: 'Kontributor', cls: 'ansor-cat-chip--teal' },
+  // Legacy alias kompatibilitas
+  editor: { label: 'Redaktur', cls: 'ansor-cat-chip--emerald' },
+  contributor_pac: { label: 'Kontributor', cls: 'ansor-cat-chip--teal' },
+
+  // Tingkat Organisasi (Scope Level)
+  pc: { label: 'Tingkat PC', cls: 'ansor-cat-chip--amber' },
+  pac: { label: 'Tingkat PAC', cls: 'ansor-cat-chip--emerald' },
+  pr: { label: 'Tingkat PR', cls: 'ansor-cat-chip--teal' },
 }
 
 export function UniversalBadgeCell(props: DefaultCellComponentProps) {

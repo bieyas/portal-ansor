@@ -1,5 +1,13 @@
 import type { CollectionConfig } from 'payload'
-import { isEditorOrAdmin, isSuperAdmin } from '../access/roles'
+import {
+  canReadSensitiveField,
+  createRantingAccess,
+  deleteRantingAccess,
+  extractId,
+  getEffectiveScope,
+  getRoleUser,
+  updateRantingAccess,
+} from '../access/roles'
 
 export const Ranting: CollectionConfig = {
   slug: 'ranting',
@@ -18,9 +26,22 @@ export const Ranting: CollectionConfig = {
   },
   access: {
     read: () => true,
-    create: isSuperAdmin,
-    update: isEditorOrAdmin,
-    delete: isSuperAdmin,
+    create: createRantingAccess,
+    update: updateRantingAccess,
+    delete: deleteRantingAccess,
+  },
+  hooks: {
+    beforeChange: [
+      async ({ data, req }) => {
+        const nextData = { ...data }
+        const user = getRoleUser(req)
+        if (user && user.role === 'admin' && getEffectiveScope(user) === 'pac') {
+          const pacId = extractId(user.pac)
+          if (pacId) nextData.pac = pacId
+        }
+        return nextData
+      },
+    ],
   },
   fields: [
     {
@@ -73,6 +94,41 @@ export const Ranting: CollectionConfig = {
           type: 'text',
         },
       ],
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'sekretaris',
+          label: 'Sekretaris Pimpinan Ranting',
+          type: 'text',
+        },
+        {
+          name: 'phone',
+          label: 'Kontak Pimpinan (Internal)',
+          type: 'text',
+          access: { read: canReadSensitiveField },
+          admin: {
+            description: 'Tersimpan privat; tidak ditampilkan di portal publik.',
+          },
+        },
+      ],
+    },
+    {
+      name: 'nomorSk',
+      label: 'Nomor SK Ranting',
+      type: 'text',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'skEndDate',
+      label: 'Masa Berlaku SK s.d.',
+      type: 'date',
+      admin: {
+        position: 'sidebar',
+      },
     },
     {
       name: 'tipe',

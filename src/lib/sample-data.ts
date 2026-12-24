@@ -34,7 +34,9 @@ export interface PortalRanting {
   name: string
   tipe: 'DESA' | 'KELURAHAN'
   ketua?: string
+  sekretaris?: string
   statusSk: string
+  hasSk?: boolean
 }
 
 export interface PortalPac {
@@ -49,8 +51,10 @@ export interface PortalPac {
   kasatkoryon?: string
   ketuaMdsra?: string
   statusSk: string
+  nomorSk?: string
+  skEndDate?: string
   alamatSekretariat?: string
-  whatsapp?: string
+  hasContact?: boolean
   instagram?: string
   jumlahKaderSiapps?: number
   rantingList: PortalRanting[]

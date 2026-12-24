@@ -5,7 +5,8 @@ import type { DefaultCellComponentProps } from 'payload'
 import { MapPin } from 'lucide-react'
 
 export function RelationChipCell(props: DefaultCellComponentProps) {
-  const { cellData } = props
+  const { cellData, field } = props
+  const fieldName = 'name' in field ? field.name : ''
   const obj =
     cellData && typeof cellData === 'object'
       ? (cellData as { name?: string; title?: string })
@@ -16,10 +17,14 @@ export function RelationChipCell(props: DefaultCellComponentProps) {
     return <span className="ansor-highlight-empty">—</span>
   }
 
+  const prefix = fieldName === 'ranting' ? 'PR' : 'PAC'
+
   return (
     <span className="ansor-rel-chip">
       <MapPin size={11} />
-      <span>PAC {label}</span>
+      <span>
+        {prefix} {label}
+      </span>
     </span>
   )
 }

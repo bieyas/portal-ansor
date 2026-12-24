@@ -1,5 +1,5 @@
 import type { GlobalConfig } from 'payload'
-import { isEditorOrAdmin } from '../access/roles'
+import { canManageOrgProfile } from '../access/roles'
 
 export const OrganizationProfile: GlobalConfig = {
   slug: 'organization-profile',
@@ -9,7 +9,7 @@ export const OrganizationProfile: GlobalConfig = {
   },
   access: {
     read: () => true,
-    update: isEditorOrAdmin,
+    update: canManageOrgProfile,
   },
   fields: [
     {

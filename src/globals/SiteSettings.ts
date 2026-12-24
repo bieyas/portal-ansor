@@ -1,5 +1,5 @@
 import type { GlobalConfig } from 'payload'
-import { isSuperAdmin } from '../access/roles'
+import { canManageSiteSettings } from '../access/roles'
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
@@ -9,7 +9,7 @@ export const SiteSettings: GlobalConfig = {
   },
   access: {
     read: () => true,
-    update: isSuperAdmin,
+    update: canManageSiteSettings,
   },
   fields: [
     {

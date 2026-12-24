@@ -4,8 +4,16 @@ import { AdminNavClient } from './AdminNavClient'
 
 export async function AdminNav(props: ServerProps) {
   const { payload, user, visibleEntities } = props
-  const userObj = user as { role?: string; fullName?: string; email?: string } | null
-  const role = userObj?.role || 'contributor_pac'
+  const userObj = user as {
+    role?: string
+    scopeLevel?: string
+    customPermissions?: { canUseSystemUpdate?: boolean; canManageSiteSettings?: boolean } | null
+  } | null
+  const role = userObj?.role || 'kontributor'
+  const canUpdateSystem =
+    role === 'super_admin' || Boolean(userObj?.customPermissions?.canUseSystemUpdate)
+  const canEditSiteSettings =
+    role === 'super_admin' || Boolean(userObj?.customPermissions?.canManageSiteSettings)
 
   let pendingReviewCount = 0
   try {
@@ -22,7 +30,19 @@ export async function AdminNav(props: ServerProps) {
 
   const allowedCollections = visibleEntities?.collections
     ? Array.from(visibleEntities.collections)
-    : ['posts', 'categories', 'tags', 'media', 'pac', 'ranting', 'events', 'documents', 'users']
+    : [
+        'posts',
+        'categories',
+        'tags',
+        'media',
+        'pac',
+        'ranting',
+        'kader',
+        'org-archives',
+        'events',
+        'documents',
+        'users',
+      ]
 
   const allowedGlobals = visibleEntities?.globals
     ? Array.from(visibleEntities.globals)
@@ -31,6 +51,8 @@ export async function AdminNav(props: ServerProps) {
   return (
     <AdminNavClient
       role={role}
+      canUpdateSystem={canUpdateSystem}
+      canEditSiteSettings={canEditSiteSettings}
       pendingReviewCount={pendingReviewCount}
       allowedCollections={allowedCollections}
       allowedGlobals={allowedGlobals}

@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { isEditorOrAdmin } from '../access/roles'
+import { canManageCategories } from '../access/roles'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
@@ -15,9 +15,9 @@ export const Categories: CollectionConfig = {
   },
   access: {
     read: () => true,
-    create: isEditorOrAdmin,
-    update: isEditorOrAdmin,
-    delete: isEditorOrAdmin,
+    create: canManageCategories,
+    update: canManageCategories,
+    delete: canManageCategories,
   },
   fields: [
     {

@@ -12,6 +12,8 @@ import { Tags } from './collections/Tags'
 import { Posts } from './collections/Posts'
 import { Pac } from './collections/Pac'
 import { Ranting } from './collections/Ranting'
+import { Kader } from './collections/Kader'
+import { OrgArchives } from './collections/OrgArchives'
 import { Events } from './collections/Events'
 import { Documents } from './collections/Documents'
 import { SiteSettings } from './globals/SiteSettings'
@@ -47,7 +49,19 @@ export default buildConfig({
       },
     },
   },
-  collections: [Posts, Categories, Tags, Media, Pac, Ranting, Events, Documents, Users],
+  collections: [
+    Posts,
+    Categories,
+    Tags,
+    Media,
+    Pac,
+    Ranting,
+    Kader,
+    OrgArchives,
+    Events,
+    Documents,
+    Users,
+  ],
   globals: [SiteSettings, OrganizationProfile],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'dev-secret-change-in-production-min-32-chars',

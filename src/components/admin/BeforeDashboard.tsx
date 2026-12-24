@@ -15,17 +15,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 
-const ROLE_LABELS: Record<string, string> = {
-  super_admin: 'Super Admin · Tim IT PC',
-  editor: 'Redaktur · Media PC',
-  contributor_pac: 'Kontributor · PAC Kecamatan',
-}
-
-const STATUS_META: Record<string, { label: string; className: string }> = {
-  published: { label: 'Terbit', className: 'ansor-status-pill--published' },
-  pending_review: { label: 'Menunggu Review', className: 'ansor-status-pill--pending' },
-  draft: { label: 'Draft', className: 'ansor-status-pill--draft' },
-}
+import { getRoleDisplayLabel } from '@/access/roles'
 
 interface RecentPostRow {
   id: string | number
@@ -50,8 +40,22 @@ function formatShortDate(iso: string): string {
 
 export async function BeforeDashboard(props: AdminViewServerProps) {
   const { payload, user } = props
-  const userObj = user as { fullName?: string; email?: string; role?: string } | null
-  const role = userObj?.role || 'contributor_pac'
+  const userObj = user as {
+    fullName?: string
+    email?: string
+    role?: string
+    scopeLevel?: string
+    customPermissions?: { canUseSystemUpdate?: boolean } | null
+  } | null
+  const role = userObj?.role || 'kontributor'
+  const roleBadgeText = getRoleDisplayLabel(userObj || {})
+  const canUpdateSystem =
+    role === 'super_admin' || Boolean(userObj?.customPermissions?.canUseSystemUpdate)
+  const STATUS_META: Record<string, { label: string; className: string }> = {
+    published: { label: 'Terbit', className: 'ansor-status-pill--published' },
+    pending_review: { label: 'Menunggu Review', className: 'ansor-status-pill--pending' },
+    draft: { label: 'Draft', className: 'ansor-status-pill--draft' },
+  }
 
   let publishedCount = 0
   let pendingCount = 0
@@ -103,7 +107,7 @@ export async function BeforeDashboard(props: AdminViewServerProps) {
         <div className="ansor-dash-hero__content">
           <span className="ansor-dash-badge">
             <Sparkles size={12} />
-            {ROLE_LABELS[role] || role}
+            {roleBadgeText}
           </span>
           <h2>Assalamu&apos;alaikum, {userObj?.fullName || userObj?.email || 'Sahabat'}</h2>
           <p>
@@ -197,7 +201,7 @@ export async function BeforeDashboard(props: AdminViewServerProps) {
           <Building2 size={14} />
           <span>Direktori 21 PAC</span>
         </Link>
-        {role === 'super_admin' && (
+        {canUpdateSystem && (
           <Link href="/admin/system-update" className="ansor-quick-chip ansor-quick-chip--accent">
             <RefreshCw size={14} />
             <span>Update Sistem</span>

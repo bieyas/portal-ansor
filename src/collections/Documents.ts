@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { isEditorOrAdmin } from '../access/roles'
+import { canManageDocuments } from '../access/roles'
 
 export const Documents: CollectionConfig = {
   slug: 'documents',
@@ -18,9 +18,9 @@ export const Documents: CollectionConfig = {
   },
   access: {
     read: () => true,
-    create: isEditorOrAdmin,
-    update: isEditorOrAdmin,
-    delete: isEditorOrAdmin,
+    create: canManageDocuments,
+    update: canManageDocuments,
+    delete: canManageDocuments,
   },
   fields: [
     {

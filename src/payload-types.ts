@@ -73,6 +73,8 @@ export interface Config {
     media: Media;
     pac: Pac;
     ranting: Ranting;
+    kader: Kader;
+    'org-archives': OrgArchive;
     events: Event;
     documents: Document;
     users: User;
@@ -89,6 +91,8 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     pac: PacSelect<false> | PacSelect<true>;
     ranting: RantingSelect<false> | RantingSelect<true>;
+    kader: KaderSelect<false> | KaderSelect<true>;
+    'org-archives': OrgArchivesSelect<false> | OrgArchivesSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -175,6 +179,7 @@ export interface Post {
   };
   category: number | Category;
   pac?: (number | null) | Pac;
+  ranting?: (number | null) | Ranting;
   tags?: (number | Tag)[] | null;
   status: 'draft' | 'pending_review' | 'published';
   publishedAt?: string | null;
@@ -272,13 +277,41 @@ export interface Pac {
   kasatkoryon?: string | null;
   ketuaMdsra?: string | null;
   statusSk?: ('Aktif' | 'Proses' | 'Caretaker') | null;
+  nomorSk?: string | null;
+  skStartDate?: string | null;
+  skEndDate?: string | null;
   /**
    * Rekap statistik berkala dari dashboard SIApps cabang (angka agregat).
    */
   jumlahKaderSiapps?: number | null;
   alamatSekretariat?: string | null;
+  /**
+   * Tersimpan privat; di portal publik tampil sebagai "Terdata di organisasi".
+   */
   whatsapp?: string | null;
   instagram?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ranting".
+ */
+export interface Ranting {
+  id: number;
+  name: string;
+  kodeWilayah: string;
+  pac: number | Pac;
+  ketua?: string | null;
+  sekretaris?: string | null;
+  /**
+   * Tersimpan privat; tidak ditampilkan di portal publik.
+   */
+  phone?: string | null;
+  nomorSk?: string | null;
+  skEndDate?: string | null;
+  tipe: 'DESA' | 'KELURAHAN';
+  statusSk?: ('Aktif' | 'Proses' | 'Belum') | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -301,15 +334,37 @@ export interface User {
   id: number;
   fullName: string;
   jabatan?: string | null;
-  role: 'super_admin' | 'editor' | 'contributor_pac';
+  role: 'super_admin' | 'admin' | 'redaktur' | 'kontributor';
   /**
-   * Wajib diisi untuk Kontributor PAC agar berita otomatis tertaut ke kecamatan.
+   * Superadmin & Redaktur otomatis tingkat PC. Admin & Kontributor terisolasi sesuai tingkat ini.
+   */
+  scopeLevel: 'pc' | 'pac' | 'pr';
+  /**
+   * Wajib untuk akun tingkat PAC & PR.
    */
   pac?: (number | null) | Pac;
+  /**
+   * Wajib untuk akun tingkat PR (Desa / Kelurahan).
+   */
+  ranting?: (number | null) | Ranting;
   /**
    * Persiapan integrasi verifikasi akun SIApps di masa mendatang.
    */
   nomorKta?: string | null;
+  /**
+   * Berikan hak akses tambahan khusus untuk akun ini tanpa mengubah peran utamanya. Hanya dapat dilihat dan diubah oleh Superadmin.
+   */
+  customPermissions?: {
+    canPublishPosts?: boolean | null;
+    canSetHeadline?: boolean | null;
+    canManageCategories?: boolean | null;
+    canManageDocuments?: boolean | null;
+    canManageOrgProfile?: boolean | null;
+    canManageSiteSettings?: boolean | null;
+    canManageEventsGlobal?: boolean | null;
+    canManageUsersInScope?: boolean | null;
+    canUseSystemUpdate?: boolean | null;
+  };
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -331,17 +386,52 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Data internal kader & pengurus (NIK, KTA, kontak). Tidak pernah ditampilkan ke portal publik atau API tanpa autentikasi.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ranting".
+ * via the `definition` "kader".
  */
-export interface Ranting {
+export interface Kader {
   id: number;
-  name: string;
-  kodeWilayah: string;
-  pac: number | Pac;
-  ketua?: string | null;
-  tipe: 'DESA' | 'KELURAHAN';
-  statusSk?: ('Aktif' | 'Proses' | 'Belum') | null;
+  fullName: string;
+  jabatan?: ('LEADER' | 'SECRETARY' | 'KASAT_BANSER' | 'KETUA_MDS' | 'MEMBER') | null;
+  /**
+   * Data sensitif internal — hanya tampil bagi Superadmin & Admin wilayah terkait.
+   */
+  nik?: string | null;
+  ktaNumber?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  gender?: string | null;
+  externalId?: string | null;
+  pac?: (number | null) | Pac;
+  ranting?: (number | null) | Ranting;
+  statusVerifikasi?: ('terdata' | 'terverifikasi') | null;
+  sumberData?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Metadata arsip internal (SK, Mandat, KTA, Pas Foto) dari Konfercab. Tidak pernah dipublikasikan ke portal umum.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "org-archives".
+ */
+export interface OrgArchive {
+  id: number;
+  title: string;
+  category: 'SK_MANAGEMENT' | 'MANDATE_LETTER' | 'KTA_COPY' | 'PASS_PHOTO' | 'OTHER';
+  fileName?: string | null;
+  /**
+   * Tersimpan sebagai referensi internal non-publik.
+   */
+  sourcePath?: string | null;
+  mimeType?: string | null;
+  fileSize?: number | null;
+  externalId?: string | null;
+  pac?: (number | null) | Pac;
+  ranting?: (number | null) | Ranting;
+  kader?: (number | null) | Kader;
   updatedAt: string;
   createdAt: string;
 }
@@ -360,6 +450,7 @@ export interface Event {
   linkPendaftaran?: string | null;
   jenis: 'PKD' | 'PKL' | 'Diklatsar' | 'Rutinan MDSRA' | 'Umum';
   pac?: (number | null) | Pac;
+  ranting?: (number | null) | Ranting;
   updatedAt: string;
   createdAt: string;
 }
@@ -425,6 +516,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'ranting';
         value: number | Ranting;
+      } | null)
+    | ({
+        relationTo: 'kader';
+        value: number | Kader;
+      } | null)
+    | ({
+        relationTo: 'org-archives';
+        value: number | OrgArchive;
       } | null)
     | ({
         relationTo: 'events';
@@ -494,6 +593,7 @@ export interface PostsSelect<T extends boolean = true> {
   content?: T;
   category?: T;
   pac?: T;
+  ranting?: T;
   tags?: T;
   status?: T;
   publishedAt?: T;
@@ -597,6 +697,9 @@ export interface PacSelect<T extends boolean = true> {
   kasatkoryon?: T;
   ketuaMdsra?: T;
   statusSk?: T;
+  nomorSk?: T;
+  skStartDate?: T;
+  skEndDate?: T;
   jumlahKaderSiapps?: T;
   alamatSekretariat?: T;
   whatsapp?: T;
@@ -613,8 +716,50 @@ export interface RantingSelect<T extends boolean = true> {
   kodeWilayah?: T;
   pac?: T;
   ketua?: T;
+  sekretaris?: T;
+  phone?: T;
+  nomorSk?: T;
+  skEndDate?: T;
   tipe?: T;
   statusSk?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kader_select".
+ */
+export interface KaderSelect<T extends boolean = true> {
+  fullName?: T;
+  jabatan?: T;
+  nik?: T;
+  ktaNumber?: T;
+  phone?: T;
+  email?: T;
+  gender?: T;
+  externalId?: T;
+  pac?: T;
+  ranting?: T;
+  statusVerifikasi?: T;
+  sumberData?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "org-archives_select".
+ */
+export interface OrgArchivesSelect<T extends boolean = true> {
+  title?: T;
+  category?: T;
+  fileName?: T;
+  sourcePath?: T;
+  mimeType?: T;
+  fileSize?: T;
+  externalId?: T;
+  pac?: T;
+  ranting?: T;
+  kader?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -632,6 +777,7 @@ export interface EventsSelect<T extends boolean = true> {
   linkPendaftaran?: T;
   jenis?: T;
   pac?: T;
+  ranting?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -657,8 +803,23 @@ export interface UsersSelect<T extends boolean = true> {
   fullName?: T;
   jabatan?: T;
   role?: T;
+  scopeLevel?: T;
   pac?: T;
+  ranting?: T;
   nomorKta?: T;
+  customPermissions?:
+    | T
+    | {
+        canPublishPosts?: T;
+        canSetHeadline?: T;
+        canManageCategories?: T;
+        canManageDocuments?: T;
+        canManageOrgProfile?: T;
+        canManageSiteSettings?: T;
+        canManageEventsGlobal?: T;
+        canManageUsersInScope?: T;
+        canUseSystemUpdate?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   email?: T;

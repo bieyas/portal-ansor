@@ -21,7 +21,12 @@ export function UpdateBell() {
   const [checking, setChecking] = useState(false)
   const wrapRef = useRef<HTMLDivElement>(null)
 
-  const isSuperAdmin = (user as { role?: string } | null)?.role === 'super_admin'
+  const u = user as {
+    role?: string
+    customPermissions?: { canUseSystemUpdate?: boolean } | null
+  } | null
+  const isSuperAdmin =
+    u?.role === 'super_admin' || Boolean(u?.customPermissions?.canUseSystemUpdate)
 
   const fetchStatus = async (doFetch = true) => {
     setChecking(true)

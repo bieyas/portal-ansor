@@ -1,6 +1,6 @@
 import path from 'path'
 import type { CollectionConfig } from 'payload'
-import { isAuthenticated, isEditorOrAdmin } from '../access/roles'
+import { canManageCategories, isAuthenticated } from '../access/roles'
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -15,8 +15,8 @@ export const Media: CollectionConfig = {
   access: {
     read: () => true,
     create: isAuthenticated,
-    update: isEditorOrAdmin,
-    delete: isEditorOrAdmin,
+    update: canManageCategories,
+    delete: canManageCategories,
   },
   upload: {
     staticDir: path.resolve(process.cwd(), 'media'),

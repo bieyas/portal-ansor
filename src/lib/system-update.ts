@@ -4,6 +4,7 @@ import fs from 'fs'
 import path from 'path'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { canUseSystemUpdate, getRoleUser } from '@/access/roles'
 
 const execFileAsync = promisify(execFile)
 
@@ -26,9 +27,12 @@ export async function requireSuperAdmin(headers: Headers) {
   if (!user) {
     return { authorized: false as const, status: 401, message: 'Unauthorized' }
   }
-  const role = (user as { role?: string }).role
-  if (role !== 'super_admin') {
-    return { authorized: false as const, status: 403, message: 'Hanya Super Admin yang diizinkan.' }
+  if (!canUseSystemUpdate(getRoleUser({ user }))) {
+    return {
+      authorized: false as const,
+      status: 403,
+      message: 'Hanya Superadmin atau pengguna berizin khusus yang diizinkan.',
+    }
   }
   return { authorized: true as const, user }
 }

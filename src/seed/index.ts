@@ -106,6 +106,7 @@ async function seed() {
         password: adminPassword,
         fullName: 'Super Admin PC GP Ansor Jombang',
         role: 'super_admin',
+        scopeLevel: 'pc',
         jabatan: 'Tim IT & Media PC GP Ansor Jombang',
       },
     })

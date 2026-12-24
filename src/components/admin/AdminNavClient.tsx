@@ -16,6 +16,8 @@ import {
   FileDown,
   Award,
   Users,
+  UserCheck,
+  FolderLock,
   Settings,
   RefreshCw,
   ChevronDown,
@@ -26,6 +28,8 @@ import {
 
 interface AdminNavClientProps {
   role: string
+  canUpdateSystem: boolean
+  canEditSiteSettings: boolean
   pendingReviewCount: number
   allowedCollections: string[]
   allowedGlobals: string[]
@@ -48,6 +52,8 @@ interface NavGroupDef {
 
 export function AdminNavClient({
   role,
+  canUpdateSystem,
+  canEditSiteSettings,
   pendingReviewCount,
   allowedCollections,
   allowedGlobals,
@@ -116,6 +122,20 @@ export function AdminNavClient({
           href: '/admin/collections/ranting',
           icon: MapPin,
         },
+        hasCol('kader') &&
+          (role === 'super_admin' || role === 'admin') && {
+            id: 'nav-kader',
+            label: 'Data Kader Internal',
+            href: '/admin/collections/kader',
+            icon: UserCheck,
+          },
+        hasCol('org-archives') &&
+          (role === 'super_admin' || role === 'admin') && {
+            id: 'nav-org-archives',
+            label: 'Arsip Dokumen Internal',
+            href: '/admin/collections/org-archives',
+            icon: FolderLock,
+          },
         hasCol('events') && {
           id: 'nav-events',
           label: 'Agenda & Kaderisasi',
@@ -147,13 +167,13 @@ export function AdminNavClient({
           icon: Users,
         },
         hasGlob('site-settings') &&
-          role === 'super_admin' && {
+          canEditSiteSettings && {
             id: 'nav-global-site-settings',
             label: 'Pengaturan & SIApps',
             href: '/admin/globals/site-settings',
             icon: Settings,
           },
-        role === 'super_admin' && {
+        canUpdateSystem && {
           id: 'nav-system-update',
           label: 'Update Sistem',
           href: '/admin/system-update',

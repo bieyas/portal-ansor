@@ -60,9 +60,10 @@ const COLLECTION_TABS: Record<
     createLabel: 'Tambah Pengguna',
     tabs: [
       { label: 'Semua Pengguna', dotClass: 'ansor-tab-dot--all' },
-      { label: 'Super Admin', field: 'role', value: 'super_admin', dotClass: 'ansor-tab-dot--pending' },
-      { label: 'Redaktur PC', field: 'role', value: 'editor', dotClass: 'ansor-tab-dot--published' },
-      { label: 'Kontributor PAC', field: 'role', value: 'contributor_pac', dotClass: 'ansor-tab-dot--all' },
+      { label: 'Superadmin', field: 'role', value: 'super_admin', dotClass: 'ansor-tab-dot--pending' },
+      { label: 'Admin', field: 'role', value: 'admin', dotClass: 'ansor-tab-dot--published' },
+      { label: 'Redaktur', field: 'role', value: 'redaktur', dotClass: 'ansor-tab-dot--published' },
+      { label: 'Kontributor', field: 'role', value: 'kontributor', dotClass: 'ansor-tab-dot--all' },
     ],
   },
 }

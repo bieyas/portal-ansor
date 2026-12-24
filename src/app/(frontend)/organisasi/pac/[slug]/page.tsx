@@ -64,10 +64,10 @@ export default async function PacDetailPage({ params }: PageProps) {
       {/* Info Pengurus PAC */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: 'Ketua PAC GP Ansor', value: pac.ketua || 'Terdata di Sekretariat PC' },
-          { label: 'Sekretaris PAC', value: pac.sekretaris || 'Terdata di Sekretariat PC' },
-          { label: 'Kasatkoryon Banser', value: pac.kasatkoryon || 'Terdata di Sekretariat PC' },
-          { label: 'Ketua MDS Rijalul Ansor', value: pac.ketuaMdsra || 'Terdata di Sekretariat PC' },
+          { label: 'Ketua PAC GP Ansor', value: pac.ketua || 'Terdata di organisasi' },
+          { label: 'Sekretaris PAC', value: pac.sekretaris || 'Terdata di organisasi' },
+          { label: 'Kasatkoryon Banser', value: pac.kasatkoryon || 'Terdata di organisasi' },
+          { label: 'Ketua MDS Rijalul Ansor', value: pac.ketuaMdsra || 'Terdata di organisasi' },
         ].map((item) => (
           <div
             key={item.label}
@@ -79,6 +79,24 @@ export default async function PacDetailPage({ params }: PageProps) {
             <div className="text-sm font-bold text-slate-900 mt-1">{item.value}</div>
           </div>
         ))}
+      </div>
+
+      {/* Ringkasan Status SK & Privasi Data */}
+      <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-ansor-forest">
+        <div className="flex flex-wrap items-center gap-3">
+          <span>
+            <strong>Status SK:</strong>{' '}
+            {pac.statusSk === 'Aktif' ? 'Aktif (Terdata di organisasi)' : 'Masa Proses / Pembaruan'}
+          </span>
+          <span className="text-emerald-300">•</span>
+          <span>
+            <strong>Kontak &amp; Arsip Dokumen:</strong>{' '}
+            {pac.hasContact ? 'Terdata di organisasi (privat)' : 'Terdata di organisasi'}
+          </span>
+        </div>
+        <span className="text-[11px] text-emerald-800/80">
+          *Data sensitif (NIK, KTA, nomor telepon, &amp; berkas SK/Mandat) hanya dapat diakses pengurus berwenang di panel internal.
+        </span>
       </div>
 
       {/* Daftar Ranting di Kecamatan Ini */}
@@ -94,6 +112,7 @@ export default async function PacDetailPage({ params }: PageProps) {
                 <th className="px-4 py-3 w-12">No</th>
                 <th className="px-4 py-3">Kode Wilayah</th>
                 <th className="px-4 py-3">Nama Desa / Kelurahan</th>
+                <th className="px-4 py-3">Ketua Ranting</th>
                 <th className="px-4 py-3">Tipe</th>
                 <th className="px-4 py-3">Status SK</th>
               </tr>
@@ -104,6 +123,9 @@ export default async function PacDetailPage({ params }: PageProps) {
                   <td className="px-4 py-2.5 text-slate-500">{i + 1}</td>
                   <td className="px-4 py-2.5 font-mono text-xs text-slate-600">{r.code}</td>
                   <td className="px-4 py-2.5 font-semibold text-slate-900">{r.name}</td>
+                  <td className="px-4 py-2.5 text-xs text-slate-700">
+                    {r.ketua || (r.statusSk === 'Aktif' ? 'Terdata di organisasi' : '—')}
+                  </td>
                   <td className="px-4 py-2.5 text-xs">
                     <span
                       className={`px-2.5 py-0.5 rounded-full font-bold ${
@@ -116,7 +138,15 @@ export default async function PacDetailPage({ params }: PageProps) {
                     </span>
                   </td>
                   <td className="px-4 py-2.5 text-xs">
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-ansor-emerald font-bold">
+                    <span
+                      className={`px-2.5 py-0.5 rounded-full font-bold ${
+                        r.statusSk === 'Aktif'
+                          ? 'bg-emerald-50 text-ansor-emerald'
+                          : r.statusSk === 'Proses'
+                            ? 'bg-amber-50 text-amber-700'
+                            : 'bg-slate-100 text-slate-600'
+                      }`}
+                    >
                       {r.statusSk}
                     </span>
                   </td>

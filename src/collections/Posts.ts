@@ -1,8 +1,13 @@
 import type { CollectionConfig } from 'payload'
 import {
+  canPublishPosts,
+  canSetHeadline,
+  canSetHeadlineField,
+  deletePostsAccess,
+  extractId,
+  getEffectiveScope,
+  getRoleUser,
   isAuthenticated,
-  isEditorOrAdmin,
-  isEditorOrAdminField,
   readPostsAccess,
   updatePostsAccess,
 } from '../access/roles'
@@ -37,7 +42,7 @@ export const Posts: CollectionConfig = {
     read: readPostsAccess,
     create: isAuthenticated,
     update: updatePostsAccess,
-    delete: isEditorOrAdmin,
+    delete: deletePostsAccess,
   },
   hooks: {
     beforeChange: [
@@ -49,24 +54,42 @@ export const Posts: CollectionConfig = {
           nextData.slug = slugify(nextData.title)
         }
 
-        const user = req.user as
-          | { id: string | number; role?: string; pac?: string | number | { id: string | number } }
-          | undefined
+        const user = getRoleUser(req)
+        const scope = getEffectiveScope(user)
+        const userPacId = extractId(user?.pac)
+        const userRantingId = extractId(user?.ranting)
 
         if (operation === 'create' && user) {
           if (!nextData.author) {
             nextData.author = user.id
           }
-          if (!nextData.pac && user.pac) {
-            nextData.pac = typeof user.pac === 'object' ? user.pac.id : user.pac
+          if (!nextData.pac && userPacId) {
+            nextData.pac = userPacId
+          }
+          if (!nextData.ranting && userRantingId) {
+            nextData.ranting = userRantingId
           }
         }
 
-        // Enforcement RBAC: Kontributor PAC tidak bisa langsung publish
-        if (user?.role === 'contributor_pac') {
-          if (nextData.status === 'published') {
-            nextData.status = 'pending_review'
+        // Isolasi wilayah: Admin PAC/PR & Kontributor tidak bisa memindahkan berita ke wilayah lain
+        if (user && user.role !== 'super_admin' && user.role !== 'redaktur' && scope !== 'pc') {
+          if (userPacId) {
+            nextData.pac = userPacId
           }
+          if (scope === 'pr' && userRantingId) {
+            nextData.ranting = userRantingId
+          }
+        }
+
+        // Aturan Publish:
+        // - Superadmin, Redaktur PC, Admin PC, Admin PAC (wilayahnya sendiri), atau customPermissions.canPublishPosts -> Boleh publish
+        // - Admin PR & Kontributor (PAC/PR) -> Wajib menunggu review (pending_review)
+        if (!canPublishPosts(user) && nextData.status === 'published') {
+          nextData.status = 'pending_review'
+        }
+
+        // Aturan Headline & Pilihan Editor (hanya PC / Redaktur / Superadmin / custom override)
+        if (!canSetHeadline(user)) {
           nextData.isHeadline = false
           nextData.isEditorsPick = false
         }
@@ -161,6 +184,22 @@ export const Posts: CollectionConfig = {
           relationTo: 'pac',
           index: true,
         },
+        {
+          name: 'ranting',
+          label: 'Terkait Ranting / PR (Opsional)',
+          type: 'relationship',
+          relationTo: 'ranting',
+          index: true,
+          filterOptions: ({ data }) => {
+            const pacId = extractId(data?.pac)
+            if (!pacId) return true
+            return {
+              pac: {
+                equals: pacId,
+              },
+            }
+          },
+        },
       ],
     },
     {
@@ -209,8 +248,8 @@ export const Posts: CollectionConfig = {
       type: 'checkbox',
       defaultValue: false,
       access: {
-        create: isEditorOrAdminField,
-        update: isEditorOrAdminField,
+        create: canSetHeadlineField,
+        update: canSetHeadlineField,
       },
       admin: {
         position: 'sidebar',
@@ -226,8 +265,8 @@ export const Posts: CollectionConfig = {
       type: 'checkbox',
       defaultValue: false,
       access: {
-        create: isEditorOrAdminField,
-        update: isEditorOrAdminField,
+        create: canSetHeadlineField,
+        update: canSetHeadlineField,
       },
       admin: {
         position: 'sidebar',

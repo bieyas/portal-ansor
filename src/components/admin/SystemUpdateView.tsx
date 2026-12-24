@@ -9,8 +9,12 @@ export function SystemUpdateView({
   params,
   searchParams,
 }: AdminViewServerProps) {
-  const user = initPageResult.req.user as { role?: string } | null
-  const isSuperAdmin = user?.role === 'super_admin'
+  const user = initPageResult.req.user as {
+    role?: string
+    customPermissions?: { canUseSystemUpdate?: boolean } | null
+  } | null
+  const isSuperAdmin =
+    user?.role === 'super_admin' || Boolean(user?.customPermissions?.canUseSystemUpdate)
 
   return (
     <DefaultTemplate
