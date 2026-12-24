@@ -41,26 +41,6 @@ export default async function CategoryPage({ params }: PageProps) {
         breadcrumbs={[{ label: current?.name || category }]}
       />
 
-      {/* Navigasi Cepat Antar Rubrik */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
-        {categories.map((cat) => {
-          const active = cat.slug === category
-          return (
-            <Link
-              key={cat.slug}
-              href={`/kanal/${cat.slug}`}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors ${
-                active
-                  ? 'bg-ansor-forest text-white shadow-2xs'
-                  : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-ansor-forest'
-              }`}
-            >
-              {cat.name}
-            </Link>
-          )
-        })}
-      </div>
-
       {/* Grid 2 Kolom Seragam */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-8">
