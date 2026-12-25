@@ -46,7 +46,7 @@ export const Posts: CollectionConfig = {
   },
   hooks: {
     beforeChange: [
-      async ({ data, req, operation }) => {
+      async ({ data, req, operation, originalDoc }) => {
         const nextData = { ...data }
 
         // Generate slug otomatis dari judul jika kosong
@@ -58,9 +58,13 @@ export const Posts: CollectionConfig = {
         const scope = getEffectiveScope(user)
         const userPacId = extractId(user?.pac)
         const userRantingId = extractId(user?.ranting)
+        const isPrivilegedPc =
+          user?.role === 'super_admin' ||
+          user?.role === 'redaktur' ||
+          (user?.role === 'admin' && scope === 'pc')
 
         if (operation === 'create' && user) {
-          if (!nextData.author) {
+          if (!isPrivilegedPc || !nextData.author) {
             nextData.author = user.id
           }
           if (!nextData.pac && userPacId) {
@@ -68,6 +72,15 @@ export const Posts: CollectionConfig = {
           }
           if (!nextData.ranting && userRantingId) {
             nextData.ranting = userRantingId
+          }
+          nextData.views = 0
+        }
+
+        if (operation === 'update' && originalDoc) {
+          // Cegah pemalsuan author & jumlah pembaca oleh user non-PC
+          if (!isPrivilegedPc) {
+            nextData.author = extractId(originalDoc.author) ?? user?.id
+            nextData.views = typeof originalDoc.views === 'number' ? originalDoc.views : 0
           }
         }
 

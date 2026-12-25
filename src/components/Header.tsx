@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Search, Menu, Clock, Smartphone, ShieldCheck } from 'lucide-react'
+import { Search, Menu, Clock, Smartphone, LogIn } from 'lucide-react'
 import type { PortalCategory } from '@/lib/sample-data'
 import type { PrayerSchedule } from '@/lib/prayer-times'
 
@@ -91,11 +91,11 @@ export function Header({ categories, prayerTimes, dates }: HeaderProps) {
             SIApps &amp; KTA
           </Link>
           <Link
-            href="/admin"
+            href="/login"
             className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
           >
-            <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-            Redaksi
+            <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+            Login
           </Link>
 
           {/* Mobile Menu Native Details */}

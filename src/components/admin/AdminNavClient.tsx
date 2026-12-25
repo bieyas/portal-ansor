@@ -7,9 +7,6 @@ import { useNav } from '@payloadcms/ui'
 import {
   LayoutDashboard,
   Newspaper,
-  FolderKanban,
-  Tags,
-  Image as ImageIcon,
   Building2,
   MapPin,
   CalendarDays,
@@ -30,6 +27,10 @@ interface AdminNavClientProps {
   role: string
   canUpdateSystem: boolean
   canEditSiteSettings: boolean
+  canManageCategories: boolean
+  canManageDocuments: boolean
+  canManageOrgProfile: boolean
+  canManageEvents: boolean
   pendingReviewCount: number
   allowedCollections: string[]
   allowedGlobals: string[]
@@ -54,15 +55,19 @@ export function AdminNavClient({
   role,
   canUpdateSystem,
   canEditSiteSettings,
+  canManageCategories,
+  canManageDocuments,
+  canManageOrgProfile,
+  canManageEvents,
   pendingReviewCount,
   allowedCollections,
   allowedGlobals,
 }: AdminNavClientProps) {
   const pathname = usePathname() || '/admin'
   const { hydrated, navOpen, navRef, shouldAnimate, setNavOpen } = useNav()
+  const isSimRole = role === 'super_admin' || role === 'admin'
 
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
-    content: true,
     org: true,
     admin: true,
   })
@@ -76,96 +81,71 @@ export function AdminNavClient({
 
   const groups: NavGroupDef[] = [
     {
-      key: 'content',
-      title: 'Konten & Media',
-      items: [
-        hasCol('posts') && {
-          id: 'nav-posts',
-          label: 'Berita & Khazanah',
-          href: '/admin/collections/posts',
-          icon: Newspaper,
-          badge: pendingReviewCount > 0 ? pendingReviewCount : undefined,
-        },
-        hasCol('categories') && {
-          id: 'nav-categories',
-          label: 'Rubrik & Kategori',
-          href: '/admin/collections/categories',
-          icon: FolderKanban,
-        },
-        hasCol('tags') && {
-          id: 'nav-tags',
-          label: 'Tag Topik',
-          href: '/admin/collections/tags',
-          icon: Tags,
-        },
-        hasCol('media') && {
-          id: 'nav-media',
-          label: 'Pustaka Media',
-          href: '/admin/collections/media',
-          icon: ImageIcon,
-        },
-      ].filter(Boolean) as NavItemDef[],
-    },
-    {
       key: 'org',
       title: 'Organisasi & Wilayah',
       items: [
-        hasCol('pac') && {
-          id: 'nav-pac',
-          label: 'Direktori 21 PAC',
-          href: '/admin/collections/pac',
-          icon: Building2,
-        },
-        hasCol('ranting') && {
-          id: 'nav-ranting',
-          label: 'Direktori 306 Ranting',
-          href: '/admin/collections/ranting',
-          icon: MapPin,
-        },
+        hasCol('pac') &&
+          isSimRole && {
+            id: 'nav-pac',
+            label: 'Direktori 21 PAC',
+            href: '/admin/collections/pac',
+            icon: Building2,
+          },
+        hasCol('ranting') &&
+          isSimRole && {
+            id: 'nav-ranting',
+            label: 'Direktori 306 Ranting',
+            href: '/admin/collections/ranting',
+            icon: MapPin,
+          },
         hasCol('kader') &&
-          (role === 'super_admin' || role === 'admin') && {
+          isSimRole && {
             id: 'nav-kader',
             label: 'Data Kader Internal',
             href: '/admin/collections/kader',
             icon: UserCheck,
           },
         hasCol('org-archives') &&
-          (role === 'super_admin' || role === 'admin') && {
+          isSimRole && {
             id: 'nav-org-archives',
             label: 'Arsip Dokumen Internal',
             href: '/admin/collections/org-archives',
             icon: FolderLock,
           },
-        hasCol('events') && {
-          id: 'nav-events',
-          label: 'Agenda & Kaderisasi',
-          href: '/admin/collections/events',
-          icon: CalendarDays,
-        },
-        hasCol('documents') && {
-          id: 'nav-documents',
-          label: 'Pusat Unduhan',
-          href: '/admin/collections/documents',
-          icon: FileDown,
-        },
-        hasGlob('organization-profile') && {
-          id: 'nav-global-organization-profile',
-          label: 'Profil & Struktur PC',
-          href: '/admin/globals/organization-profile',
-          icon: Award,
-        },
+        hasCol('events') &&
+          canManageEvents && {
+            id: 'nav-events',
+            label: 'Agenda & Kaderisasi',
+            href: '/admin/collections/events',
+            icon: CalendarDays,
+          },
+        hasCol('documents') &&
+          canManageDocuments && {
+            id: 'nav-documents',
+            label: 'Pusat Unduhan',
+            href: '/admin/collections/documents',
+            icon: FileDown,
+          },
+        hasGlob('organization-profile') &&
+          canManageOrgProfile && {
+            id: 'nav-global-organization-profile',
+            label: 'Profil & Struktur PC',
+            href: '/admin/globals/organization-profile',
+            icon: Award,
+          },
       ].filter(Boolean) as NavItemDef[],
     },
     {
       key: 'admin',
       title: 'Administrasi',
       items: [
-        hasCol('users') && {
-          id: 'nav-users',
-          label: 'Pengguna & Redaksi',
-          href: '/admin/collections/users',
-          icon: Users,
-        },
+        hasCol('users') &&
+          isSimRole && {
+            id: 'nav-users',
+            label: 'Pengguna & Redaksi',
+            href: '/admin/collections/users',
+            icon: Users,
+          },
         hasGlob('site-settings') &&
           canEditSiteSettings && {
             id: 'nav-global-site-settings',
@@ -242,17 +222,42 @@ export function AdminNavClient({
 
         {/* ZONA 2: Scrollable Menu Area */}
         <nav className="ansor-exec-nav__menu" aria-label="Menu Utama CMS">
-          {/* Item Tunggal: Ringkasan Redaksi */}
-          <div className="ansor-exec-nav__primary">
+          {/* Item Tunggal: Ringkasan Redaksi / SIM */}
+          <div className="ansor-exec-nav__primary" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
             <Link
-              href="/admin"
+              href="/redaksi"
               onClick={handleMobileAutoClose}
-              aria-current={isDashboardActive ? 'page' : undefined}
-              className={`ansor-exec-nav__item ${isDashboardActive ? 'is-active' : ''}`}
+              className="ansor-exec-nav__item"
+              style={{
+                background: 'rgba(200, 150, 46, 0.14)',
+                border: '1px solid rgba(253, 230, 138, 0.25)',
+                color: '#fde68a',
+                fontWeight: 700,
+              }}
             >
-              <LayoutDashboard size={17} className="ansor-exec-nav__icon" />
-              <span className="ansor-exec-nav__label">Ringkasan Redaksi</span>
+              <Newspaper size={17} className="ansor-exec-nav__icon" />
+              <span className="ansor-exec-nav__label">Ruang Redaksi (/redaksi)</span>
+              {pendingReviewCount > 0 && (
+                <span
+                  className="ansor-exec-nav__badge"
+                  title={`${pendingReviewCount} kiriman menunggu review redaksi`}
+                >
+                  {pendingReviewCount}
+                </span>
+              )}
             </Link>
+
+            {(role === 'super_admin' || role === 'admin') && (
+              <Link
+                href="/admin"
+                onClick={handleMobileAutoClose}
+                aria-current={isDashboardActive ? 'page' : undefined}
+                className={`ansor-exec-nav__item ${isDashboardActive ? 'is-active' : ''}`}
+              >
+                <LayoutDashboard size={17} className="ansor-exec-nav__icon" />
+                <span className="ansor-exec-nav__label">SIM Organisasi (/admin)</span>
+              </Link>
+            )}
           </div>
 
           {/* Grup Koleksi & Globals */}

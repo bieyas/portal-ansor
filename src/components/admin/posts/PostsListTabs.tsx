@@ -3,7 +3,7 @@ import type { BeforeListTableServerProps } from 'payload'
 import { PostsListTabsClient } from './PostsListTabsClient'
 
 export async function PostsListTabs(props: BeforeListTableServerProps) {
-  const { payload, hasCreatePermission, newDocumentURL } = props
+  const { payload, user, hasCreatePermission, newDocumentURL } = props
 
   let counts = {
     all: 0,
@@ -14,12 +14,13 @@ export async function PostsListTabs(props: BeforeListTableServerProps) {
   }
 
   try {
+    const authOpts = { overrideAccess: false as const, user: user || undefined }
     const [allRes, pubRes, pendRes, draftRes, headRes] = await Promise.all([
-      payload.count({ collection: 'posts' }),
-      payload.count({ collection: 'posts', where: { status: { equals: 'published' } } }),
-      payload.count({ collection: 'posts', where: { status: { equals: 'pending_review' } } }),
-      payload.count({ collection: 'posts', where: { status: { equals: 'draft' } } }),
-      payload.count({ collection: 'posts', where: { isHeadline: { equals: true } } }),
+      payload.count({ collection: 'posts', ...authOpts }),
+      payload.count({ collection: 'posts', where: { status: { equals: 'published' } }, ...authOpts }),
+      payload.count({ collection: 'posts', where: { status: { equals: 'pending_review' } }, ...authOpts }),
+      payload.count({ collection: 'posts', where: { status: { equals: 'draft' } }, ...authOpts }),
+      payload.count({ collection: 'posts', where: { isHeadline: { equals: true } }, ...authOpts }),
     ])
 
     counts = {

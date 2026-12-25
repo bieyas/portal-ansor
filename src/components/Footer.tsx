@@ -118,8 +118,13 @@ export function Footer({
               </Link>
             </li>
             <li>
-              <Link href="/admin" className="text-amber-300 hover:text-amber-200 font-medium">
-                Portal Redaksi &amp; Kontributor PAC
+              <Link href="/redaksi" className="text-amber-300 hover:text-amber-200 font-medium">
+                Ruang Redaksi &amp; Kontributor
+              </Link>
+            </li>
+            <li>
+              <Link href="/admin" className="text-emerald-100/80 hover:text-white">
+                SIM Organisasi (/admin)
               </Link>
             </li>
           </ul>

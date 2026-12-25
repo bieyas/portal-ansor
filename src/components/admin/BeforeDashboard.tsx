@@ -65,17 +65,27 @@ export async function BeforeDashboard(props: AdminViewServerProps) {
   let recentPosts: RecentPostRow[] = []
 
   try {
+    const authOpts = { overrideAccess: false as const, user: user || undefined }
     const [pubRes, pendRes, pacRes, rantingRes, evRes, recentRes] = await Promise.all([
-      payload.count({ collection: 'posts', where: { status: { equals: 'published' } } }),
-      payload.count({ collection: 'posts', where: { status: { equals: 'pending_review' } } }),
-      payload.count({ collection: 'pac' }),
-      payload.count({ collection: 'ranting' }),
-      payload.count({ collection: 'events' }),
+      payload.count({
+        collection: 'posts',
+        where: { status: { equals: 'published' } },
+        ...authOpts,
+      }),
+      payload.count({
+        collection: 'posts',
+        where: { status: { equals: 'pending_review' } },
+        ...authOpts,
+      }),
+      payload.count({ collection: 'pac', ...authOpts }),
+      payload.count({ collection: 'ranting', ...authOpts }),
+      payload.count({ collection: 'events', ...authOpts }),
       payload.find({
         collection: 'posts',
         sort: '-updatedAt',
         limit: 5,
         depth: 1,
+        ...authOpts,
       }),
     ])
     publishedCount = pubRes.totalDocs
