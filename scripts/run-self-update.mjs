@@ -88,27 +88,34 @@ async function main() {
       appendLog('ℹ️ Melewati sinkronisasi skema otomatis; lanjut ke reload PM2.\n')
     }
 
-    setState({
-      status: 'reloading',
-      step: '5/5 Memuat ulang server PM2 (ansor-portal)...',
-      toCommit,
-    })
+    // Tandai selesai terlebih dahulu sebelum PM2 reload memutus process group lama
+    appendLog(`\n✅ Build & sinkronisasi selesai! Versi aktif baru: ${toCommit} (dari ${fromCommit}).\n`)
     appendLog('\n▶ 5/5 Memuat ulang proses PM2 (ansor-portal)...\n')
-
-    // Cek apakah PM2 tersedia di server produksi
-    try {
-      await runCommand('pm2', ['reload', 'ecosystem.config.cjs', '--env', 'production'], '5/5 Reload PM2 ansor-portal...')
-    } catch {
-      appendLog('ℹ️ PM2 tidak aktif di environment ini; melewati langkah reload PM2.\n')
-    }
-
-    appendLog(`\n✅ Update selesai! Versi aktif sekarang: ${toCommit} (dari ${fromCommit}).\n`)
     setState({
       status: 'completed',
-      step: 'Update selesai! Silakan klik tombol Reload Halaman.',
+      step: 'Update selesai! Server sedang reload. Silakan klik tombol Reload Halaman.',
       toCommit,
       finishedAt: new Date().toISOString(),
     })
+
+    // Jalankan pm2 reload secara detached agar tidak ikut terputus
+    try {
+      const reloadCmd =
+        process.platform === 'linux' ? 'setsid' : 'pm2'
+      const reloadArgs =
+        process.platform === 'linux'
+          ? ['pm2', 'reload', 'ecosystem.config.cjs', '--env', 'production']
+          : ['reload', 'ecosystem.config.cjs', '--env', 'production']
+      const reloadProc = spawn(reloadCmd, reloadArgs, {
+        cwd,
+        detached: true,
+        stdio: 'ignore',
+        env: process.env,
+      })
+      reloadProc.unref()
+    } catch {
+      appendLog('ℹ️ PM2 tidak aktif di environment ini; melewati langkah reload PM2.\n')
+    }
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err)
     appendLog(`\n❌ Update gagal: ${msg}\n`)

@@ -20,7 +20,9 @@ export async function POST(req: Request) {
   }
 
   const currentJob = readJobState()
-  if (currentJob.status === 'running' || currentJob.status === 'reloading') {
+  const startedMs = currentJob.startedAt ? Date.parse(currentJob.startedAt) : 0
+  const isStale = !startedMs || Date.now() - startedMs > 5 * 60 * 1000
+  if ((currentJob.status === 'running' || currentJob.status === 'reloading') && !isStale) {
     return NextResponse.json(
       { error: 'Proses update sedang berjalan. Mohon tunggu hingga selesai.' },
       { status: 409 },
